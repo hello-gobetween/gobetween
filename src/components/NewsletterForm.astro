@@ -1,0 +1,63 @@
+---
+import { forms } from '../data/site';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  intro?: string;
+  button: string;
+  compact?: boolean;
+}
+
+const {
+  id = 'newsletter-form',
+  heading,
+  intro,
+  button,
+  compact = false,
+} = Astro.props;
+
+const labels = forms.newsletter;
+---
+
+<div class="form-shell">
+  {heading && <h3>{heading}</h3>}
+  {intro && <p class="intro">{intro}</p>}
+<form
+  class:list={['form-card', { 'is-compact': compact }]}
+  id={id}
+  method="post"
+  action="/api/newsletter"
+  data-endpoint="/api/newsletter"
+  novalidate
+>
+  <div class="form-grid">
+    <div class:list={[{ 'news-row': compact }]}>
+      <label>
+        {labels.email}
+        <input type="email" name="email" autocomplete="email" required maxlength="120" />
+      </label>
+      <button class:list={['btn', { 'btn-cookie': compact }]} type="submit">{button}</button>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label>
+        Company website
+        <input type="text" name="companyWebsite" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <p class="form-privacy">
+      {labels.privacy}
+      <a href="/privacy">{labels.privacyLink}</a>
+    </p>
+  </div>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<script>
+  import { bindNewsletterForm } from '../scripts/forms';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-endpoint="/api/newsletter"]').forEach((form) => {
+    bindNewsletterForm(form);
+  });
+</script>

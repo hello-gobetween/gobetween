@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
+import SearchlightForm from '../components/SearchlightForm.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { getPage } from '../lib/pages';
+import { site } from '../data/site';
+
+const page = await getPage('home');
+const { title, description, hero, letter, searchlight, guide } = page.data;
+
+if (!hero || !letter || !searchlight || !guide) {
+  throw new Error('Home page content is missing the hero, letter, Searchlight Report, or guide section.');
+}
+---
+
+<BaseLayout title={title} description={description} path="/">
+  <section class="col hero">
+    <p class="eyebrow">{hero.eyebrow}</p>
+    <h1>{hero.headline} <em>{hero.headlineEmphasis}</em></h1>
+    <p class="subhead">{hero.subhead}</p>
+    <Bookplate
+      src={hero.cartoon}
+      alt={hero.cartoonAlt}
+      width={hero.cartoonWidth}
+      height={hero.cartoonHeight}
+      priority
+    />
+  </section>
+
+  <article class="col letter">
+    <p class="eyebrow">{letter.eyebrow}</p>
+    <p class="salute">{letter.salute}</p>
+    {letter.opening.map((paragraph) => <p>{paragraph}</p>)}
+
+    <div class="stats">
+      {
+        letter.stats.map((stat) => (
+          <div class="stat">
+            <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
+              {stat.figureLead && stat.figureJoin && stat.figureTail ? (
+                <>
+                  {stat.figureLead}<small>{stat.figureJoin}</small>{stat.figureTail}
+                </>
+              ) : (
+                stat.figure
+              )}
+            </p>
+            <p>
+              {stat.detail}
+              <span class="source">
+                <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
+              </span>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p>{letter.afterStats}</p>
+    <p class="pull">{letter.pullQuote}</p>
+    <p>{letter.questionsIntro}</p>
+
+    <div class="qs">
+      {
+        letter.questions.map((item) => (
+          <div class="q">
+            <div class="n">{item.number}</div>
+            <div>
+              <div class="t">{item.title}</div>
+              <div class="d">{item.detail}</div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    {letter.closing.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="sign">{letter.signoff}<br />{letter.signoffName}</p>
+  </article>
+
+  <div class="col"><hr class="rule" /></div>
+
+  <section class="col form-block" id="searchlight">
+    <p class="eyebrow">{searchlight.eyebrow}</p>
+    <SearchlightForm
+      heading={searchlight.heading}
+      intro={searchlight.intro}
+      button={searchlight.button}
+      note={searchlight.note}
+    />
+  </section>
+
+  <div class="col"><hr class="rule" /></div>
+
+  <section class="col news-block" id="guide">
+    <p class="eyebrow">{guide.eyebrow}</p>
+    <h3>{guide.heading}</h3>
+    <p class="intro">{guide.intro}</p>
+    <Bookplate
+      src={guide.cartoon}
+      alt={guide.cartoonAlt}
+      width={guide.cartoonWidth}
+      height={guide.cartoonHeight}
+    />
+    <div style="margin-top: 2rem;">
+      <NewsletterForm id="home-newsletter" button={guide.button} compact />
+    </div>
+    <p class="note">{guide.note}</p>
+    <p class="note">
+      <a href="/guide">{guide.guideLink}</a>
+      ·
+      <a href={site.guidePdf} download={site.guidePdfDownloadName}>{guide.pdfLink}</a>
+    </p>
+  </section>
+</BaseLayout>

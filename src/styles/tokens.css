@@ -1,0 +1,17 @@
+/* Go Between 1B dark letter palette */
+:root {
+  --gb-canvas: #1B0D24;
+  --gb-surface: #241130;
+  --gb-raised: #2D163B;
+  --gb-cream: #FAF6ED;
+  --gb-prose: #E6DDE9;
+  --gb-muted: #CFC2D6;
+  --gb-soft: #BFB2C7;
+  --gb-faint: #A999B2;
+  --gb-cookie: #EBD0A1;
+  --gb-teal: #00B1AA;
+  --gb-milk: #BC8A46;
+  --gb-plate-ink: #6A5874;
+  --gb-line: rgba(188, 138, 70, 0.3);
+  --gb-hairline: rgba(188, 138, 70, 0.28);
+}

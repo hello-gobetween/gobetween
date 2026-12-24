@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatAuDate } from '../../lib/dates';
+import { getPage } from '../../lib/pages';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const copy = (await getPage('articles')).data;
+const path = `/articles/${article.id}`;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.data.title,
+  description: article.data.description,
+  datePublished: article.data.pubDate.toISOString(),
+  dateModified: (article.data.updatedDate ?? article.data.pubDate).toISOString(),
+  inLanguage: 'en-AU',
+  mainEntityOfPage: `${site.url}${path}`,
+  author: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${site.url}${site.logoProfile}`,
+    },
+  },
+  image: `${site.url}${site.ogImage}`,
+};
+---
+
+<BaseLayout
+  title={article.data.title}
+  description={article.data.description}
+  path={path}
+  ogType="article"
+  extraSchema={articleSchema}
+>
+  <article class="col page-hero prose">
+    <p class="article-meta">
+      <a href="/articles">Articles</a> · {formatAuDate(article.data.pubDate)}
+    </p>
+    <h1>{article.data.title}</h1>
+    <p class="lede">{article.data.description}</p>
+    <Content />
+    <p>
+      <a class="btn" href="/searchlight">{copy.searchlightButton}</a>
+    </p>
+  </article>
+</BaseLayout>

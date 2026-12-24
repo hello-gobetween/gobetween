@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('privacy');
+const copy = page.data;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/privacy">
+  <section class="col page-hero">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lede">{copy.lede}</p>
+    <p>{copy.effective}</p>
+  </section>
+
+  <section class="col prose">
+    <Content />
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPage } from '../lib/pages';
+
+const copy = (await getPage('not-found')).data;
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/404">
+  <section class="col page-hero">
+    <h1>{copy.heading}</h1>
+    <p>{copy.body}</p>
+    <div class="btn-row">
+      <a class="btn" href="/">{copy.homeButton}</a>
+      <a class="btn btn-cookie" href="/searchlight">{copy.searchlightButton}</a>
+    </div>
+  </section>
+</BaseLayout>
