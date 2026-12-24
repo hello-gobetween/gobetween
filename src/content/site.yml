@@ -1,0 +1,50 @@
+name: Go Between
+url: https://gobetween.au
+email: hello@gobetween.au
+facebook: https://www.facebook.com/hello.gobetween
+instagram: https://www.instagram.com/go.between.insta/
+locale: en-AU
+regionLine: Regional NSW · Uralla, Armidale, Tamworth and regional Australia · 100% remote
+tagline: Your business partner, taking care of your most important business asset.
+description: Go Between helps regional Australian businesses and organisations with plain-English web and AI advice. The latest know-how without the hoo-haa.
+ogImage: /images/og-default.png
+logo: /images/logo_1b_on_purple.svg
+logoProfile: /images/Go_Between_Profile.svg
+guidePdf: /guides/Youve_Seen_Every_Big_Shift.pdf
+guidePdfDownloadName: Youve_Seen_Every_Big_Shift.pdf
+footerLine: Regional NSW · Plain-English web & AI partner · hello@gobetween.au
+nav:
+  - href: /get-found
+    label: Get Found
+  - href: /guide
+    label: The Guide
+  - href: /contact
+    label: Contact
+footerLinks:
+  - href: /privacy
+    label: Privacy
+  - href: /contact
+    label: Contact
+forms:
+  searchlight:
+    businessName: Business name
+    town: Town / region
+    email: Best email
+    newsletter: Also send me The Round-up — a short fortnightly email. One real problem, one practical outcome, zero hype.
+    privacy: We only use these details to prepare your Searchlight Report or reply to you.
+    privacyLink: Privacy Policy
+    thanksHeading: Your welcome bonus
+    thanksBody: While Go Between prepares your free Searchlight Report, read You've Seen Big Shifts Before — a calm guide to this next change.
+    thanksButton: Read the free guide
+  newsletter:
+    email: Email address
+    privacy: We only use your email to send The Round-up.
+    privacyLink: Privacy Policy
+  contact:
+    name: Name
+    email: Email
+    business: Business name or website
+    businessOptional: optional
+    message: Message
+    privacy: We only use these details to reply to you.
+    privacyLink: Privacy Policy

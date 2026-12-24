@@ -1,0 +1,689 @@
+# Pages CMS configuration for Go Between.
+# Open this repository at https://app.pagescms.org to edit the site copy.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: home
+    label: Home & Letter
+    type: file
+    path: src/content/pages/home.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: hero
+        label: Hero
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: headline
+            label: Headline
+            type: string
+          - name: headlineEmphasis
+            label: Headline italic ending
+            type: string
+          - name: subhead
+            label: Italic subhead
+            type: string
+          - name: cartoonAlt
+            label: Cartoon description
+            type: text
+      - name: letter
+        label: Letter
+        type: object
+        fields:
+          - name: eyebrow
+            label: Salutation
+            type: string
+          - name: salute
+            label: Letter heading
+            type: string
+          - name: opening
+            label: Opening paragraphs
+            type: text
+            list: true
+          - name: stats
+            label: Verified figures
+            type: object
+            list: true
+            fields:
+              - name: figure
+                label: Figure
+                type: string
+              - name: detail
+                label: What the figure means
+                type: text
+              - name: sourceLabel
+                label: Source
+                type: string
+              - name: sourceHref
+                label: Source link
+                type: string
+          - name: afterStats
+            label: Paragraph after the figures
+            type: text
+          - name: pullQuote
+            label: Pull quote
+            type: text
+          - name: questionsIntro
+            label: Introduction to the five questions
+            type: text
+          - name: questions
+            label: Five owner questions
+            type: object
+            list:
+              min: 5
+              max: 5
+            fields:
+              - name: number
+                label: Number
+                type: string
+              - name: title
+                label: Question
+                type: string
+              - name: detail
+                label: What the report checks
+                type: text
+          - name: closing
+            label: Closing paragraphs
+            type: text
+            list: true
+          - name: signoff
+            label: Sign-off
+            type: string
+          - name: signoffName
+            label: Sign-off name
+            type: string
+      - name: searchlight
+        label: Searchlight Report form
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Form introduction
+            type: text
+          - name: button
+            label: Button
+            type: string
+          - name: note
+            label: Note under the button
+            type: string
+      - name: guide
+        label: Free guide and The Round-up
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: cartoonAlt
+            label: Cartoon description
+            type: text
+          - name: button
+            label: Sign-up button
+            type: string
+          - name: note
+            label: Note under the sign-up
+            type: string
+          - name: guideLink
+            label: Guide page link
+            type: string
+          - name: pdfLink
+            label: PDF link
+            type: string
+
+  - name: get-found
+    label: Get Found
+    type: file
+    path: src/content/pages/get-found.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: lead
+        label: Lead line
+        type: string
+      - name: offerLine
+        label: Offer line
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+        list: true
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: steps
+        label: How the work happens
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Step
+            type: string
+          - name: detail
+            label: Detail
+            type: text
+      - name: pricingEyebrow
+        label: Pricing eyebrow
+        type: string
+      - name: pricingHeading
+        label: Pricing heading
+        type: string
+      - name: pricingNote
+        label: Pricing note
+        type: text
+      - name: pricing
+        label: Prices
+        type: object
+        list: true
+        fields:
+          - name: offer
+            label: Offer
+            type: string
+          - name: price
+            label: Price
+            type: string
+          - name: detail
+            label: What you get
+            type: text
+      - name: specialHeading
+        label: New Year Special heading
+        type: string
+      - name: specialBody
+        label: New Year Special
+        type: text
+      - name: specialButton
+        label: New Year Special button
+        type: string
+      - name: fitEyebrow
+        label: Fit eyebrow
+        type: string
+      - name: fitHeading
+        label: Fit heading
+        type: string
+      - name: builtHeading
+        label: Built for you heading
+        type: string
+      - name: built
+        label: Built for you if
+        type: text
+        list: true
+      - name: notHeading
+        label: Not the right fit heading
+        type: string
+      - name: notFor
+        label: Probably not the right fit if
+        type: text
+        list: true
+      - name: questionsEyebrow
+        label: Questions eyebrow
+        type: string
+      - name: questionsHeading
+        label: Questions heading
+        type: string
+      - name: questionsIntro
+        label: Questions introduction
+        type: text
+      - name: catchLabel
+        label: Catch label
+        type: string
+      - name: answerLabel
+        label: Answer label
+        type: string
+      - name: questions
+        label: Questions worth asking
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: text
+          - name: catch
+            label: The common catch
+            type: text
+          - name: answer
+            label: How Go Between works
+            type: text
+      - name: faqEyebrow
+        label: FAQ eyebrow
+        type: string
+      - name: faqHeading
+        label: FAQ heading
+        type: string
+      - name: faqs
+        label: Questions and answers
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Question
+            type: string
+          - name: detail
+            label: Answer
+            type: text
+
+  - name: guide
+    label: The Guide
+    type: file
+    path: src/content/pages/guide.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: searchlightButton
+        label: Searchlight button
+        type: string
+      - name: pdfButton
+        label: PDF button
+        type: string
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: insideHeading
+        label: What's inside heading
+        type: string
+      - name: inside
+        label: What's inside
+        type: text
+        list: true
+      - name: insideNote
+        label: What's inside note
+        type: string
+      - name: pictureHeading
+        label: Picture this heading
+        type: string
+      - name: pictureIntro
+        label: Picture this introduction
+        type: text
+      - name: websiteATitle
+        label: Website A title
+        type: string
+      - name: websiteA
+        label: Website A
+        type: text
+        list: true
+      - name: websiteBTitle
+        label: Website B title
+        type: string
+      - name: websiteB
+        label: Website B
+        type: text
+        list: true
+      - name: cartoonKicker
+        label: Picture This label
+        type: string
+      - name: cartoonHeading
+        label: Picture This heading
+        type: string
+      - name: cartoonBody
+        label: Picture This story
+        type: text
+      - name: cartoonClose
+        label: Picture This closing line
+        type: string
+      - name: cartoonNote
+        label: Picture This note
+        type: text
+      - name: roundupHeading
+        label: Round-up heading
+        type: string
+      - name: roundupBody
+        label: Round-up introduction
+        type: text
+      - name: roundupSearchlight
+        label: Searchlight sentence
+        type: text
+      - name: newsletterHeading
+        label: Sign-up heading
+        type: string
+      - name: newsletterIntro
+        label: Sign-up introduction
+        type: text
+      - name: newsletterButton
+        label: Sign-up button
+        type: string
+
+  - name: searchlight
+    label: Searchlight Report
+    type: file
+    path: src/content/pages/searchlight.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: formHeading
+        label: Form heading
+        type: string
+      - name: formIntro
+        label: Form introduction
+        type: text
+      - name: formButton
+        label: Form button
+        type: string
+      - name: getHeading
+        label: What you get heading
+        type: string
+      - name: gets
+        label: What you get
+        type: text
+        list: true
+      - name: getNote
+        label: Closing note
+        type: text
+
+  - name: contact
+    label: Contact
+    type: file
+    path: src/content/pages/contact.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: detailsHeading
+        label: Details heading
+        type: string
+      - name: searchlightPrompt
+        label: Searchlight sentence
+        type: text
+      - name: formHeading
+        label: Form heading
+        type: string
+      - name: formIntro
+        label: Form introduction
+        type: text
+      - name: formButton
+        label: Form button
+        type: string
+
+  - name: privacy
+    label: Privacy
+    type: file
+    path: src/content/pages/privacy.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: lede
+        label: Introduction
+        type: text
+      - name: effective
+        label: Effective date
+        type: string
+      - name: body
+        label: Policy
+        type: rich-text
+
+  - name: site
+    label: Site Settings
+    type: file
+    path: src/content/site.yml
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: name
+        label: Business name
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: facebook
+        label: Facebook
+        type: string
+      - name: instagram
+        label: Instagram
+        type: string
+      - name: regionLine
+        label: Region line
+        type: string
+      - name: description
+        label: Default search description
+        type: text
+      - name: footerLine
+        label: Footer line
+        type: string
+      - name: nav
+        label: Top bar links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: href
+            label: Link
+            type: string
+      - name: footerLinks
+        label: Footer links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+          - name: href
+            label: Link
+            type: string
+      - name: forms
+        label: Form labels
+        type: object
+        fields:
+          - name: searchlight
+            label: Searchlight Report form
+            type: object
+            fields:
+              - name: businessName
+                label: Business name label
+                type: string
+              - name: town
+                label: Town label
+                type: string
+              - name: email
+                label: Email label
+                type: string
+              - name: newsletter
+                label: Round-up checkbox
+                type: text
+              - name: privacy
+                label: Privacy note
+                type: text
+              - name: thanksHeading
+                label: Thank-you heading
+                type: string
+              - name: thanksBody
+                label: Thank-you message
+                type: text
+              - name: thanksButton
+                label: Thank-you button
+                type: string
+          - name: newsletter
+            label: Round-up form
+            type: object
+            fields:
+              - name: email
+                label: Email label
+                type: string
+              - name: privacy
+                label: Privacy note
+                type: text
+          - name: contact
+            label: Contact form
+            type: object
+            fields:
+              - name: name
+                label: Name label
+                type: string
+              - name: email
+                label: Email label
+                type: string
+              - name: business
+                label: Business label
+                type: string
+              - name: message
+                label: Message label
+                type: string
+              - name: privacy
+                label: Privacy note
+                type: text
+
+  - name: articles-page
+    label: Articles page
+    type: file
+    path: src/content/pages/articles.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+      - name: description
+        label: Search description
+        type: text
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: searchlightButton
+        label: Searchlight button
+        type: string
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: pubDate
+        label: Published
+        type: date
+      - name: updatedDate
+        label: Updated
+        type: date
+      - name: draft
+        label: Draft
+        type: boolean
+      - name: body
+        label: Article
+        type: rich-text

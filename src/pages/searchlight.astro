@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
+import SearchlightForm from '../components/SearchlightForm.astro';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('searchlight');
+const copy = page.data;
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/searchlight">
+  <section class="col page-hero">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lede">{copy.intro}</p>
+    {
+      copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
+        <Bookplate
+          src={copy.cartoon}
+          alt={copy.cartoonAlt}
+          width={copy.cartoonWidth}
+          height={copy.cartoonHeight}
+          priority
+        />
+      )
+    }
+  </section>
+
+  <section class="col section-block">
+    <SearchlightForm
+      heading={copy.formHeading ?? 'Register for your free Searchlight Report'}
+      intro={copy.formIntro ?? ''}
+      button={copy.formButton ?? 'Register for Searchlight Report'}
+    />
+    <div class="callout" style="margin-top: 1.4rem;">
+      <h2>{copy.getHeading}</h2>
+      <ul>
+        {(copy.gets ?? []).map((item) => <li>{item}</li>)}
+      </ul>
+      <p>{copy.getNote}</p>
+    </div>
+  </section>
+</BaseLayout>

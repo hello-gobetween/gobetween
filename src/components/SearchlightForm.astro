@@ -1,0 +1,80 @@
+---
+import { forms } from '../data/site';
+
+interface Props {
+  id?: string;
+  heading: string;
+  intro: string;
+  button: string;
+  note?: string;
+  showNewsletter?: boolean;
+}
+
+const {
+  id = 'searchlight-form',
+  heading,
+  intro,
+  button,
+  note,
+  showNewsletter = true,
+} = Astro.props;
+
+const labels = forms.searchlight;
+---
+
+<div class="form-shell">
+  <h3>{heading}</h3>
+  <p class="intro" data-form-intro>{intro}</p>
+<form class="form-card" id={id} method="post" action="/api/enquiry" data-endpoint="/api/enquiry" novalidate>
+  <div class="form-grid">
+    <label>
+      {labels.businessName}
+      <input type="text" name="businessName" autocomplete="organization" required maxlength="120" />
+    </label>
+    <label>
+      {labels.town}
+      <input type="text" name="town" autocomplete="address-level2" required maxlength="80" />
+    </label>
+    <label>
+      {labels.email}
+      <input type="email" name="email" autocomplete="email" required maxlength="120" />
+    </label>
+    {
+      showNewsletter && (
+        <label class="checkbox">
+          <input type="checkbox" name="newsletter" value="yes" />
+          <span>{labels.newsletter}</span>
+        </label>
+      )
+    }
+    <div class="hp" aria-hidden="true">
+      <label>
+        Company website
+        <input type="text" name="companyWebsite" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <button class="btn btn-block" type="submit">{button}</button>
+    {note && <p class="note">{note}</p>}
+    <p class="form-privacy">
+      {labels.privacy}
+      <a href="/privacy">{labels.privacyLink}</a>
+    </p>
+  </div>
+  <div class="form-thanks" data-thanks hidden>
+    <h3>{labels.thanksHeading}</h3>
+    <p>{labels.thanksBody}</p>
+    <p>
+      <a class="btn" href="/guide">{labels.thanksButton}</a>
+    </p>
+  </div>
+  <p class="form-status" data-status role="status" aria-live="polite"></p>
+</form>
+</div>
+
+<script>
+  import { bindEnquiryForm } from '../scripts/forms';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-endpoint="/api/enquiry"]').forEach((form) => {
+    bindEnquiryForm(form);
+  });
+</script>

@@ -1,0 +1,15 @@
+---
+import { footerLinks, site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="fin">
+    <a href="/" aria-label="Go Between home">
+      <img class="footer-logo" src={site.logo} alt="Go Between" width="709" height="182" />
+    </a>
+    <p>{site.footerLine}</p>
+    <nav class="footer-links" aria-label="Footer">
+      {footerLinks.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+  </div>
+</footer>

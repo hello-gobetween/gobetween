@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { getPage } from '../lib/pages';
+import { site } from '../data/site';
+
+const page = await getPage('guide');
+const copy = page.data;
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/guide">
+  <section class="col page-hero">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lede">{copy.intro}</p>
+    <div class="btn-row">
+      <a class="btn" href="/searchlight">{copy.searchlightButton}</a>
+      <a class="btn btn-cookie" href={site.guidePdf} download={site.guidePdfDownloadName}>{copy.pdfButton}</a>
+    </div>
+    {
+      copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
+        <Bookplate
+          src={copy.cartoon}
+          alt={copy.cartoonAlt}
+          width={copy.cartoonWidth}
+          height={copy.cartoonHeight}
+          priority
+        />
+      )
+    }
+  </section>
+
+  <section class="col section-block">
+    <h2>{copy.insideHeading}</h2>
+    <ol>
+      {(copy.inside ?? []).map((item) => <li>{item}</li>)}
+    </ol>
+    <p>{copy.insideNote}</p>
+  </section>
+
+  <section class="col section-block">
+    <h2>{copy.pictureHeading}</h2>
+    <p class="intro">{copy.pictureIntro}</p>
+    <article class="callout">
+      <h3>{copy.websiteATitle}</h3>
+      {(copy.websiteA ?? []).map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+    <article class="callout" style="margin-top: 1rem;">
+      <h3>{copy.websiteBTitle}</h3>
+      {(copy.websiteB ?? []).map((paragraph) => <p>{paragraph}</p>)}
+    </article>
+  </section>
+
+  <section class="col section-block" id="picture-this">
+    {
+      copy.cartoonStory && copy.cartoonStoryAlt && copy.cartoonStoryWidth && copy.cartoonStoryHeight && (
+        <Bookplate
+          src={copy.cartoonStory}
+          alt={copy.cartoonStoryAlt}
+          width={copy.cartoonStoryWidth}
+          height={copy.cartoonStoryHeight}
+        />
+      )
+    }
+    <p class="eyebrow" style="margin-top: 1.6rem;">{copy.cartoonKicker}</p>
+    <h2>{copy.cartoonHeading}</h2>
+    <p>{copy.cartoonBody}</p>
+    <p><strong>{copy.cartoonClose}</strong></p>
+    <p class="note" style="text-align: left;">{copy.cartoonNote}</p>
+  </section>
+
+  <section class="col section-block">
+    <h2>{copy.roundupHeading}</h2>
+    <p class="intro">{copy.roundupBody}</p>
+    <p>
+      {copy.roundupSearchlight}
+      <a href="/searchlight"> Searchlight Report</a>
+    </p>
+    <NewsletterForm
+      heading={copy.newsletterHeading}
+      intro={copy.newsletterIntro}
+      button={copy.newsletterButton ?? 'Send me The Round-up'}
+    />
+  </section>
+</BaseLayout>

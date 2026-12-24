@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('get-found');
+const copy = page.data;
+const intro = Array.isArray(copy.intro) ? copy.intro : copy.intro ? [copy.intro] : [];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: (copy.faqs ?? []).map((item) => ({
+    '@type': 'Question',
+    name: item.title,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.detail,
+    },
+  })),
+};
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/get-found" extraSchema={faqSchema}>
+  <section class="col page-hero">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="subhead">{copy.lead}</p>
+    <p class="pull">{copy.offerLine}</p>
+    {intro.map((paragraph) => <p class="intro">{paragraph}</p>)}
+    {
+      copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
+        <Bookplate
+          src={copy.cartoon}
+          alt={copy.cartoonAlt}
+          width={copy.cartoonWidth}
+          height={copy.cartoonHeight}
+          priority
+        />
+      )
+    }
+  </section>
+
+  <section class="col section-block" id="how-it-works">
+    <div class="stack-list">
+      {
+        (copy.steps ?? []).map((step, index) => (
+          <article class="stack-item">
+            <div class="n">{String(index + 1).padStart(2, '0')}</div>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="col section-block" id="pricing">
+    <p class="eyebrow">{copy.pricingEyebrow}</p>
+    <h2>{copy.pricingHeading}</h2>
+    <p class="price-note">{copy.pricingNote}</p>
+    <div class="price-list">
+      {
+        (copy.pricing ?? []).map((row) => (
+          <article class="price-item">
+            <h3>{row.offer}</h3>
+            <p class="price">{row.price}</p>
+            <p>{row.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+    <aside class="special">
+      <h3>{copy.specialHeading}</h3>
+      <p>{copy.specialBody}</p>
+      <a class="btn" href="/searchlight">{copy.specialButton}</a>
+    </aside>
+  </section>
+
+  <section class="col section-block" id="who-this-is-for">
+    <p class="eyebrow">{copy.fitEyebrow}</p>
+    <h2>{copy.fitHeading}</h2>
+    <div class="fit-block">
+      <article>
+        <h3>{copy.builtHeading}</h3>
+        <ul>
+          {(copy.built ?? []).map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+      <article>
+        <h3>{copy.notHeading}</h3>
+        <ul>
+          {(copy.notFor ?? []).map((item) => <li>{item}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="col section-block" id="before-you-sign">
+    <p class="eyebrow">{copy.questionsEyebrow}</p>
+    <h2>{copy.questionsHeading}</h2>
+    <p class="intro">{copy.questionsIntro}</p>
+    <div class="stack-list">
+      {
+        (copy.questions ?? []).map((row, index) => (
+          <article class="question-item">
+            <h3>
+              {index + 1}. {row.question}
+            </h3>
+            <span class="compare-label">{copy.catchLabel}</span>
+            <p>{row.catch}</p>
+            <span class="compare-label">{copy.answerLabel}</span>
+            <p>{row.answer}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="col section-block" id="faq">
+    <p class="eyebrow">{copy.faqEyebrow}</p>
+    <h2>{copy.faqHeading}</h2>
+    <div class="faq-list">
+      {
+        (copy.faqs ?? []).map((item) => (
+          <details class="faq-item">
+            <summary>{item.title}</summary>
+            <p>{item.detail}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

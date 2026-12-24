@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getPage } from '../lib/pages';
+import { site } from '../data/site';
+
+const page = await getPage('contact');
+const copy = page.data;
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/contact">
+  <section class="col page-hero">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="lede">{copy.intro}</p>
+    {
+      copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
+        <Bookplate
+          src={copy.cartoon}
+          alt={copy.cartoonAlt}
+          width={copy.cartoonWidth}
+          height={copy.cartoonHeight}
+          priority
+        />
+      )
+    }
+  </section>
+
+  <section class="col section-block contact-stack">
+    <h2>{copy.detailsHeading}</h2>
+    <p>
+      Email{' '}
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <p>
+      <a href={site.facebook} rel="noopener noreferrer">Facebook</a>
+      ·
+      <a href={site.instagram} rel="noopener noreferrer">Instagram</a>
+    </p>
+    <p>{site.regionLine}</p>
+    <p>
+      {copy.searchlightPrompt}
+      <a href="/searchlight"> Searchlight Report</a>
+    </p>
+    <ContactForm
+      heading={copy.formHeading ?? 'Send a message'}
+      intro={copy.formIntro ?? ''}
+      button={copy.formButton ?? 'Send message'}
+    />
+  </section>
+</BaseLayout>
