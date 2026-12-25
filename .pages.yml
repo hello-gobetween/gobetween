@@ -68,6 +68,9 @@ content:
           - name: cartoonHeight
             label: Cartoon height
             type: number
+          - name: cartoonCaption
+            label: Hero cartoon caption
+            type: string
       - name: body
         label: Homepage letter
         type: rich-text

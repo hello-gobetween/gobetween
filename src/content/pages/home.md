@@ -21,6 +21,7 @@ hero:
     An open notebook and pen sit in front of her.
   cartoonWidth: 1152
   cartoonHeight: 864
+  cartoonCaption: Finally, plain-English web and AI advice for businesses.
 searchlight:
   eyebrow: Free Searchlight Report
   heading: See how customers find you
@@ -84,7 +85,7 @@ aiGuide:
 
 Hi there,
 
-## Does this sound familiar?
+## Does the below sound familiar?
 
 Hardly a week goes by without someone trying to sell you something new. A new website. An advertising package. Something to do with AI. Often from the city, and mostly in terms you don't quite understand.
 
