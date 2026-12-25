@@ -32,8 +32,33 @@ const pages = defineCollection({
     pdfButton: z.string().optional(),
     show_hero_cartoon: z.boolean().optional(),
     show_searchlight_form: z.boolean().optional(),
+    show_stats_section: z.boolean().optional(),
+    show_testimonials: z.boolean().optional(),
     show_newsletter_section: z.boolean().optional(),
     show_guide_section: z.boolean().optional(),
+    stats: z
+      .array(
+        z.object({
+          figure: z.string(),
+          figureLead: z.string().optional(),
+          figureJoin: z.string().optional(),
+          figureTail: z.string().optional(),
+          detail: z.string(),
+          sourceLabel: z.string(),
+          sourceHref: z.string(),
+        }),
+      )
+      .optional(),
+    testimonials: z
+      .array(
+        z.object({
+          quote: z.string(),
+          author: z.string(),
+          business: z.string(),
+          town: z.string(),
+        }),
+      )
+      .optional(),
     guidePrompt: z.string().optional(),
     cartoon: z.string().optional(),
     cartoonAlt: z.string().optional(),

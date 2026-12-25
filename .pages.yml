@@ -31,6 +31,12 @@ content:
       - name: show_newsletter_section
         label: Show The Round-up section
         type: boolean
+      - name: show_stats_section
+        label: Show verified figures
+        type: boolean
+      - name: show_testimonials
+        label: Show testimonials
+        type: boolean
       - name: show_guide_section
         label: Show The AI Guide section
         type: boolean
@@ -83,6 +89,49 @@ content:
             type: string
           - name: note
             label: Note under the button
+            type: string
+      - name: stats
+        label: Verified figures
+        type: object
+        list: true
+        fields:
+          - name: figure
+            label: Figure
+            type: string
+          - name: figureLead
+            label: Comparison figure, left
+            type: string
+          - name: figureJoin
+            label: Comparison join word
+            type: string
+          - name: figureTail
+            label: Comparison figure, right
+            type: string
+          - name: detail
+            label: What the figure means
+            type: text
+          - name: sourceLabel
+            label: Source
+            type: string
+          - name: sourceHref
+            label: Source link
+            type: string
+      - name: testimonials
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: author
+            label: Author
+            type: string
+          - name: business
+            label: Business
+            type: string
+          - name: town
+            label: Town
             type: string
       - name: newsletter
         label: The Round-up

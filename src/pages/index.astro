@@ -12,8 +12,12 @@ const { Content } = await render(page);
 
 const showHeroCartoon = page.data.show_hero_cartoon !== false;
 const showSearchlightForm = page.data.show_searchlight_form !== false;
+const showStatsSection = page.data.show_stats_section !== false;
+const showTestimonials = page.data.show_testimonials === true;
 const showNewsletterSection = page.data.show_newsletter_section !== false;
 const showGuideSection = page.data.show_guide_section !== false;
+const stats = page.data.stats ?? [];
+const testimonials = page.data.testimonials ?? [];
 
 if (!hero) {
   throw new Error('Home page content is missing the hero section.');
@@ -55,6 +59,61 @@ if (!hero) {
             button={searchlight.button}
             note={searchlight.note}
           />
+        </section>
+      </>
+    )
+  }
+
+  {
+    showStatsSection && stats.length > 0 && (
+      <>
+        <div class="col"><hr class="rule" /></div>
+        <section class="col section-block" id="figures">
+          <p class="eyebrow">Verified figures</p>
+          <div class="stats">
+            {stats.map((stat) => (
+              <div class="stat">
+                <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
+                  {stat.figureLead && stat.figureJoin && stat.figureTail ? (
+                    <>
+                      {stat.figureLead}<small>{stat.figureJoin}</small>{stat.figureTail}
+                    </>
+                  ) : (
+                    stat.figure
+                  )}
+                </p>
+                <p>
+                  {stat.detail}
+                  <span class="source">
+                    <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </>
+    )
+  }
+
+  {
+    showTestimonials && testimonials.length > 0 && (
+      <>
+        <div class="col"><hr class="rule" /></div>
+        <section class="col section-block" id="testimonials">
+          <p class="eyebrow">From business owners</p>
+          <div class="testimonial-list">
+            {testimonials.map((item) => (
+              <blockquote class="testimonial">
+                <p>{item.quote}</p>
+                <footer>
+                  {item.author}
+                  {item.business ? ` · ${item.business}` : ''}
+                  {item.town ? ` · ${item.town}` : ''}
+                </footer>
+              </blockquote>
+            ))}
+          </div>
         </section>
       </>
     )

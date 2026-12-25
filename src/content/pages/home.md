@@ -5,6 +5,8 @@ description: >-
   with a free Searchlight Report, join The Round-up, or read The AI Guide.
 show_hero_cartoon: true
 show_searchlight_form: true
+show_stats_section: true
+show_testimonials: false
 show_newsletter_section: true
 show_guide_section: true
 hero:
@@ -27,6 +29,29 @@ searchlight:
     Report, checked by a real person in regional NSW.
   button: Request your free Searchlight Report
   note: Free, no obligation · Checked by a real person in regional NSW
+stats:
+  - figure: 58%
+    detail: >-
+      13.6 million Australians aged 14 and over used AI tools in an average four
+      weeks in early 2026.
+    sourceLabel: Roy Morgan, June 2026
+    sourceHref: https://www.roymorgan.com/findings/10248-artificial-intelligence-ai-tools-usage-march-2026
+  - figure: 72%
+    detail: >-
+      Australian online searchers use an AI assistant for at least some
+      searches, and 36% start at least one search a day with one.
+    sourceLabel: YouGov Australia, July 2026
+    sourceHref: https://d3nkl3psvxxpe9.cloudfront.net/documents/WP-2026-07-AU-Websearch-AI-Report.pdf
+  - figure: 8% vs 15%
+    figureLead: 8%
+    figureJoin: vs
+    figureTail: 15%
+    detail: >-
+      Click-through rate to traditional website links when an AI summary appears
+      compared with when it doesn't.
+    sourceLabel: Pew Research Center, July 2025 (U.S. study)
+    sourceHref: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+testimonials: []
 newsletter:
   eyebrow: The Round-up
   heading: Join The Round-up
