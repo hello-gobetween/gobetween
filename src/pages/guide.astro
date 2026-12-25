@@ -15,8 +15,7 @@ const copy = page.data;
     <h1>{copy.heading}</h1>
     <p class="lede">{copy.intro}</p>
     <div class="btn-row">
-      <a class="btn" href="/searchlight">{copy.searchlightButton}</a>
-      <a class="btn btn-cookie" href={site.guidePdf} download={site.guidePdfDownloadName}>{copy.pdfButton}</a>
+      <a class="btn" href={site.guidePdf} download={site.guidePdfDownloadName}>{copy.pdfButton}</a>
     </div>
     {
       copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
@@ -70,17 +69,20 @@ const copy = page.data;
     <p class="note" style="text-align: left;">{copy.cartoonNote}</p>
   </section>
 
-  <section class="col section-block">
+  <section class="col section-block" id="round-up">
     <h2>{copy.roundupHeading}</h2>
     <p class="intro">{copy.roundupBody}</p>
-    <p>
-      {copy.roundupSearchlight}
-      <a href="/searchlight"> Searchlight Report</a>
-    </p>
     <NewsletterForm
-      heading={copy.newsletterHeading}
       intro={copy.newsletterIntro}
       button={copy.newsletterButton ?? 'Send me The Round-up'}
     />
+  </section>
+
+  <section class="col section-block" id="searchlight">
+    <h2>{copy.searchlightHeading}</h2>
+    <p class="intro">{copy.searchlightBody}</p>
+    <p>
+      <a class="btn" href="/searchlight">{copy.searchlightButton}</a>
+    </p>
   </section>
 </BaseLayout>

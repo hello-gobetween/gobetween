@@ -4,6 +4,7 @@ import { nav, site } from '../data/site';
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isCurrent(href: string) {
+  if (href === '/') return pathname === '/';
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 ---

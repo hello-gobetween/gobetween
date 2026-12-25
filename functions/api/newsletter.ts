@@ -107,7 +107,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     if (context.env.RESEND_API_KEY) {
       await sendResend(
         context.env,
-        '[Guide / The Round-up] New sign-up',
+        '[The Round-up] New sign-up',
         `Please add this email to The Round-up:\n${email}`,
         email,
       );

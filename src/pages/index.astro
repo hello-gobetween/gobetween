@@ -1,16 +1,22 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
 import SearchlightForm from '../components/SearchlightForm.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { getPage } from '../lib/pages';
-import { site } from '../data/site';
 
 const page = await getPage('home');
-const { title, description, hero, letter, searchlight, guide } = page.data;
+const { title, description, hero, searchlight, newsletter, aiGuide } = page.data;
+const { Content } = await render(page);
 
-if (!hero || !letter || !searchlight || !guide) {
-  throw new Error('Home page content is missing the hero, letter, Searchlight Report, or guide section.');
+const showHeroCartoon = page.data.show_hero_cartoon !== false;
+const showSearchlightForm = page.data.show_searchlight_form !== false;
+const showNewsletterSection = page.data.show_newsletter_section !== false;
+const showGuideSection = page.data.show_guide_section !== false;
+
+if (!hero) {
+  throw new Error('Home page content is missing the hero section.');
 }
 ---
 
@@ -19,98 +25,80 @@ if (!hero || !letter || !searchlight || !guide) {
     <p class="eyebrow">{hero.eyebrow}</p>
     <h1>{hero.headline} <em>{hero.headlineEmphasis}</em></h1>
     <p class="subhead">{hero.subhead}</p>
-    <Bookplate
-      src={hero.cartoon}
-      alt={hero.cartoonAlt}
-      width={hero.cartoonWidth}
-      height={hero.cartoonHeight}
-      priority
-    />
+    {
+      showHeroCartoon && hero.cartoon && hero.cartoonAlt && hero.cartoonWidth && hero.cartoonHeight && (
+        <Bookplate
+          src={hero.cartoon}
+          alt={hero.cartoonAlt}
+          width={hero.cartoonWidth}
+          height={hero.cartoonHeight}
+          priority
+        />
+      )
+    }
   </section>
 
   <article class="col letter">
-    <p class="eyebrow">{letter.eyebrow}</p>
-    <p class="salute">{letter.salute}</p>
-    {letter.opening.map((paragraph) => <p>{paragraph}</p>)}
-
-    <div class="stats">
-      {
-        letter.stats.map((stat) => (
-          <div class="stat">
-            <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
-              {stat.figureLead && stat.figureJoin && stat.figureTail ? (
-                <>
-                  {stat.figureLead}<small>{stat.figureJoin}</small>{stat.figureTail}
-                </>
-              ) : (
-                stat.figure
-              )}
-            </p>
-            <p>
-              {stat.detail}
-              <span class="source">
-                <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
-              </span>
-            </p>
-          </div>
-        ))
-      }
+    <div class="letter-body">
+      <Content />
     </div>
-
-    <p>{letter.afterStats}</p>
-    <p class="pull">{letter.pullQuote}</p>
-    <p>{letter.questionsIntro}</p>
-
-    <div class="qs">
-      {
-        letter.questions.map((item) => (
-          <div class="q">
-            <div class="n">{item.number}</div>
-            <div>
-              <div class="t">{item.title}</div>
-              <div class="d">{item.detail}</div>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-
-    {letter.closing.map((paragraph) => <p>{paragraph}</p>)}
-    <p class="sign">{letter.signoff}<br />{letter.signoffName}</p>
   </article>
 
-  <div class="col"><hr class="rule" /></div>
+  {
+    showSearchlightForm && searchlight && (
+      <>
+        <div class="col"><hr class="rule" /></div>
+        <section class="col form-block" id="searchlight">
+          <p class="eyebrow">{searchlight.eyebrow}</p>
+          <SearchlightForm
+            heading={searchlight.heading}
+            intro={searchlight.intro}
+            button={searchlight.button}
+            note={searchlight.note}
+          />
+        </section>
+      </>
+    )
+  }
 
-  <section class="col form-block" id="searchlight">
-    <p class="eyebrow">{searchlight.eyebrow}</p>
-    <SearchlightForm
-      heading={searchlight.heading}
-      intro={searchlight.intro}
-      button={searchlight.button}
-      note={searchlight.note}
-    />
-  </section>
+  {
+    showNewsletterSection && newsletter && (
+      <>
+        <div class="col"><hr class="rule" /></div>
+        <section class="col news-block" id="round-up">
+          <p class="eyebrow">{newsletter.eyebrow}</p>
+          <h3>{newsletter.heading}</h3>
+          <p class="intro">{newsletter.intro}</p>
+          <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+          {newsletter.note && <p class="note">{newsletter.note}</p>}
+        </section>
+      </>
+    )
+  }
 
-  <div class="col"><hr class="rule" /></div>
-
-  <section class="col news-block" id="guide">
-    <p class="eyebrow">{guide.eyebrow}</p>
-    <h3>{guide.heading}</h3>
-    <p class="intro">{guide.intro}</p>
-    <Bookplate
-      src={guide.cartoon}
-      alt={guide.cartoonAlt}
-      width={guide.cartoonWidth}
-      height={guide.cartoonHeight}
-    />
-    <div style="margin-top: 2rem;">
-      <NewsletterForm id="home-newsletter" button={guide.button} compact />
-    </div>
-    <p class="note">{guide.note}</p>
-    <p class="note">
-      <a href="/guide">{guide.guideLink}</a>
-      ·
-      <a href={site.guidePdf} download={site.guidePdfDownloadName}>{guide.pdfLink}</a>
-    </p>
-  </section>
+  {
+    showGuideSection && aiGuide && (
+      <>
+        <div class="col"><hr class="rule" /></div>
+        <section class="col section-block" id="ai-guide">
+          <p class="eyebrow">{aiGuide.eyebrow}</p>
+          <h3>{aiGuide.heading}</h3>
+          <p class="intro">{aiGuide.intro}</p>
+          {
+            aiGuide.cartoon && aiGuide.cartoonAlt && aiGuide.cartoonWidth && aiGuide.cartoonHeight && (
+              <Bookplate
+                src={aiGuide.cartoon}
+                alt={aiGuide.cartoonAlt}
+                width={aiGuide.cartoonWidth}
+                height={aiGuide.cartoonHeight}
+              />
+            )
+          }
+          <p class="guide-link">
+            <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
+          </p>
+        </section>
+      </>
+    )
+  }
 </BaseLayout>

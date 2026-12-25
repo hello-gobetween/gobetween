@@ -42,12 +42,13 @@ Add these in the Cloudflare Pages project under **Settings → Environment varia
 
 ## Site map
 
-- `/` — Home
+- `/` — Home, with the letter, free Searchlight Report form, The Round-up, and The AI Guide
 - `/searchlight` — Searchlight Report registration page
 - `/just-show-up` and `/snapshot` — Redirect to `/searchlight`
 - `/get-found` — Get Found in 2027: website refresh, pricing, and questions worth asking any provider
 - `/how-we-work` — Redirect to `/get-found`
-- `/guide` — Free guide, with a direct PDF download
+- `/guide` — The AI Guide, with a direct PDF download
+- `/round-up` — The Round-up newsletter page
 - `/contact` — Contact page with email, social links, and an enquiry form
 - `/privacy` — Plain-English Privacy Policy
 - `/articles` and `/articles/[slug]` — Markdown articles
@@ -70,13 +71,16 @@ The articles index and sitemap pick it up on the next build.
 
 ## Editing the copy
 
-Open this repository in [Pages CMS](https://app.pagescms.org). The editor reads `.pages.yml` and shows friendly sections for Home & Letter, Get Found, The Guide, Searchlight Report, Contact, Privacy, and Site Settings.
+Open this repository in [Pages CMS](https://app.pagescms.org). The editor reads `.pages.yml` and shows friendly sections for Home & Letter, Get Found, The AI Guide, The Round-up, Searchlight Report, Contact, Privacy, and Site Settings.
+
+The homepage letter lives in the Markdown body of `src/content/pages/home.md`, so paragraphs, the five questions, and the Round-up teaser can be edited, added, removed, or reordered in the rich-text editor. Homepage sections can also be shown or hidden with the `show_hero_cartoon`, `show_searchlight_form`, `show_newsletter_section`, and `show_guide_section` switches.
 
 The editable files are:
 
 - `src/content/pages/home.md`
 - `src/content/pages/get-found.md`
 - `src/content/pages/guide.md`
+- `src/content/pages/round-up.md`
 - `src/content/pages/searchlight.md`
 - `src/content/pages/contact.md`
 - `src/content/pages/privacy.md`

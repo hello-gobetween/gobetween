@@ -1,11 +1,10 @@
 ---
-title: You've Seen Big Shifts Before
-description: A free, friendly guide to AI for experienced Australian business owners. Plain Australian English, no jargon, and three small things you can try this week.
+title: The AI Guide
+description: The AI Guide is a friendly, plain-English introduction to AI for experienced business owners. No jargon, and a calm look at what is worth doing next.
 eyebrow: Free guide
-heading: You've Seen Big Shifts Before
-intro: A friendly guide to AI for experienced Australian business owners. Many business owners have already adapted to significant technological changes. This calm, ten-minute read with a cuppa shows why AI fits the same pattern — and what is worth doing next.
-searchlightButton: Get your free Searchlight Report
-pdfButton: Download the free guide (PDF)
+heading: The AI Guide
+intro: A friendly introductory guide to AI for experienced business owners. Many business owners have already adapted to significant technological changes. This calm, ten-minute read with a cuppa shows why AI fits the same pattern — and what is worth doing next.
+pdfButton: Download The AI Guide (PDF)
 cartoon: /images/07_Guide_Hero_Big_Shifts.jpg
 cartoonAlt: Illustration of a business owner smiling at a rotary phone and a smartphone on the desk beside a smiling vintage computer, with a tiny star above it.
 cartoonWidth: 1152
@@ -35,10 +34,12 @@ cartoonHeading: 43 invoices. One thing to check.
 cartoonBody: Once set up, AI can read each monthly statement as it arrives by email. If it’s on paper, upload a photo from your phone. Software automatically checks it against your invoices and credit notes.
 cartoonClose: Kept last year’s records? It could check those too.
 cartoonNote: Fictional example. The owner checks the discrepancy against the original credit note and statement date before following up.
-roundupHeading: Keep The Round-up in your inbox
-roundupBody: If the guide is useful, join The Round-up — a short fortnightly email. One real problem, one practical outcome, zero hype.
-roundupSearchlight: Curious what AI says about your own business? Register for your free
+roundupHeading: Join The Round-up
+roundupBody: If The AI Guide is useful, join The Round-up — a short fortnightly email that contains one real business problem, one practical solution and zero hype.
 newsletterHeading: Join The Round-up
-newsletterIntro: The Round-up — a short fortnightly email. One real problem, one practical outcome, zero hype. Unsubscribe any time by replying to any issue.
+newsletterIntro: Unsubscribe any time by replying to any issue.
 newsletterButton: Send me The Round-up
+searchlightHeading: Free Searchlight Report
+searchlightBody: If you would like a plain-English look at how AI assistants and Google find your business right now, start with a free Searchlight Report.
+searchlightButton: Get your free Searchlight Report
 ---
