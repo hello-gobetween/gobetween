@@ -21,7 +21,7 @@ hero:
     An open notebook and pen sit in front of her.
   cartoonWidth: 1152
   cartoonHeight: 864
-  cartoonCaption: Finally, a straight answer without another sales pitch.
+  cartoonCaption: Finally, plain-English web and AI advice for businesses.
 searchlight:
   eyebrow: Free Searchlight Report
   heading: See how customers find you

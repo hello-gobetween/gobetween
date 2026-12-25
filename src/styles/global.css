@@ -253,6 +253,10 @@ p {
   text-align: center;
 }
 
+.hero h1 {
+  margin-bottom: 0;
+}
+
 .hero .eyebrow {
   margin-bottom: 1.5rem;
 }
@@ -334,6 +338,17 @@ p {
   color: var(--gb-cookie);
   text-align: center;
   padding: 12px 0 2px;
+}
+
+/* Homepage hero: close the headline-to-cartoon gap, including the empty
+   canvas the dry-brush mask leaves above the highest stroke. */
+.hero .plate,
+.hero .cartoon-cloud {
+  margin-top: 0.2rem;
+}
+
+.hero .plate-brush {
+  margin-top: -12.6%;
 }
 
 /* The dry-brush mask leaves ~18% empty canvas under the lowest stroke.
@@ -1014,6 +1029,15 @@ textarea:focus {
   .hero {
     padding-top: 2.6rem;
     padding-bottom: 0.15rem;
+  }
+
+  .hero .plate,
+  .hero .cartoon-cloud {
+    margin-top: 0.1rem;
+  }
+
+  .hero .plate-brush {
+    margin-top: -12.8%;
   }
 
   .hero .plate .cap,
