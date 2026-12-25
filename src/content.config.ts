@@ -12,22 +12,6 @@ const articles = defineCollection({
   }),
 });
 
-const stat = z.object({
-  figure: z.string(),
-  figureLead: z.string().optional(),
-  figureJoin: z.string().optional(),
-  figureTail: z.string().optional(),
-  detail: z.string(),
-  sourceLabel: z.string(),
-  sourceHref: z.string(),
-});
-
-const question = z.object({
-  number: z.string(),
-  title: z.string(),
-  detail: z.string(),
-});
-
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
@@ -43,7 +27,39 @@ const pages = defineCollection({
     body: z.string().optional(),
     homeButton: z.string().optional(),
     searchlightButton: z.string().optional(),
+    searchlightHeading: z.string().optional(),
+    searchlightBody: z.string().optional(),
     pdfButton: z.string().optional(),
+    show_hero_cartoon: z.boolean().optional(),
+    show_searchlight_form: z.boolean().optional(),
+    show_stats_section: z.boolean().optional(),
+    show_testimonials: z.boolean().optional(),
+    show_newsletter_section: z.boolean().optional(),
+    show_guide_section: z.boolean().optional(),
+    stats: z
+      .array(
+        z.object({
+          figure: z.string(),
+          figureLead: z.string().optional(),
+          figureJoin: z.string().optional(),
+          figureTail: z.string().optional(),
+          detail: z.string(),
+          sourceLabel: z.string(),
+          sourceHref: z.string(),
+        }),
+      )
+      .optional(),
+    testimonials: z
+      .array(
+        z.object({
+          quote: z.string(),
+          author: z.string(),
+          business: z.string(),
+          town: z.string(),
+        }),
+      )
+      .optional(),
+    guidePrompt: z.string().optional(),
     cartoon: z.string().optional(),
     cartoonAlt: z.string().optional(),
     cartoonWidth: z.number().optional(),
@@ -139,25 +155,10 @@ const pages = defineCollection({
         headline: z.string(),
         headlineEmphasis: z.string(),
         subhead: z.string(),
-        cartoon: z.string(),
-        cartoonAlt: z.string(),
-        cartoonWidth: z.number(),
-        cartoonHeight: z.number(),
-      })
-      .optional(),
-    letter: z
-      .object({
-        eyebrow: z.string(),
-        salute: z.string(),
-        opening: z.array(z.string()),
-        stats: z.array(stat),
-        afterStats: z.string(),
-        pullQuote: z.string(),
-        questionsIntro: z.string(),
-        questions: z.array(question),
-        closing: z.array(z.string()),
-        signoff: z.string(),
-        signoffName: z.string(),
+        cartoon: z.string().optional(),
+        cartoonAlt: z.string().optional(),
+        cartoonWidth: z.number().optional(),
+        cartoonHeight: z.number().optional(),
       })
       .optional(),
     searchlight: z
@@ -169,19 +170,29 @@ const pages = defineCollection({
         note: z.string(),
       })
       .optional(),
-    guide: z
+    newsletter: z
       .object({
         eyebrow: z.string(),
         heading: z.string(),
         intro: z.string(),
-        cartoon: z.string(),
-        cartoonAlt: z.string(),
-        cartoonWidth: z.number(),
-        cartoonHeight: z.number(),
+        cartoon: z.string().optional(),
+        cartoonAlt: z.string().optional(),
+        cartoonWidth: z.number().optional(),
+        cartoonHeight: z.number().optional(),
         button: z.string(),
-        note: z.string(),
-        guideLink: z.string(),
-        pdfLink: z.string(),
+        note: z.string().optional(),
+      })
+      .optional(),
+    aiGuide: z
+      .object({
+        eyebrow: z.string(),
+        heading: z.string(),
+        intro: z.string(),
+        cartoon: z.string().optional(),
+        cartoonAlt: z.string().optional(),
+        cartoonWidth: z.number().optional(),
+        cartoonHeight: z.number().optional(),
+        linkLabel: z.string(),
       })
       .optional(),
   }),

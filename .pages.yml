@@ -22,6 +22,24 @@ content:
         label: Search description
         type: text
         required: true
+      - name: show_hero_cartoon
+        label: Show hero cartoon
+        type: boolean
+      - name: show_searchlight_form
+        label: Show Searchlight Report form
+        type: boolean
+      - name: show_newsletter_section
+        label: Show The Round-up section
+        type: boolean
+      - name: show_stats_section
+        label: Show verified figures
+        type: boolean
+      - name: show_testimonials
+        label: Show testimonials
+        type: boolean
+      - name: show_guide_section
+        label: Show The AI Guide section
+        type: boolean
       - name: hero
         label: Hero
         type: object
@@ -38,75 +56,21 @@ content:
           - name: subhead
             label: Italic subhead
             type: string
+          - name: cartoon
+            label: Cartoon image
+            type: image
           - name: cartoonAlt
             label: Cartoon description
             type: text
-      - name: letter
-        label: Letter
-        type: object
-        fields:
-          - name: eyebrow
-            label: Salutation
-            type: string
-          - name: salute
-            label: Letter heading
-            type: string
-          - name: opening
-            label: Opening paragraphs
-            type: text
-            list: true
-          - name: stats
-            label: Verified figures
-            type: object
-            list: true
-            fields:
-              - name: figure
-                label: Figure
-                type: string
-              - name: detail
-                label: What the figure means
-                type: text
-              - name: sourceLabel
-                label: Source
-                type: string
-              - name: sourceHref
-                label: Source link
-                type: string
-          - name: afterStats
-            label: Paragraph after the figures
-            type: text
-          - name: pullQuote
-            label: Pull quote
-            type: text
-          - name: questionsIntro
-            label: Introduction to the five questions
-            type: text
-          - name: questions
-            label: Five owner questions
-            type: object
-            list:
-              min: 5
-              max: 5
-            fields:
-              - name: number
-                label: Number
-                type: string
-              - name: title
-                label: Question
-                type: string
-              - name: detail
-                label: What the report checks
-                type: text
-          - name: closing
-            label: Closing paragraphs
-            type: text
-            list: true
-          - name: signoff
-            label: Sign-off
-            type: string
-          - name: signoffName
-            label: Sign-off name
-            type: string
+          - name: cartoonWidth
+            label: Cartoon width
+            type: number
+          - name: cartoonHeight
+            label: Cartoon height
+            type: number
+      - name: body
+        label: Homepage letter
+        type: rich-text
       - name: searchlight
         label: Searchlight Report form
         type: object
@@ -126,8 +90,51 @@ content:
           - name: note
             label: Note under the button
             type: string
-      - name: guide
-        label: Free guide and The Round-up
+      - name: stats
+        label: Verified figures
+        type: object
+        list: true
+        fields:
+          - name: figure
+            label: Figure
+            type: string
+          - name: figureLead
+            label: Comparison figure, left
+            type: string
+          - name: figureJoin
+            label: Comparison join word
+            type: string
+          - name: figureTail
+            label: Comparison figure, right
+            type: string
+          - name: detail
+            label: What the figure means
+            type: text
+          - name: sourceLabel
+            label: Source
+            type: string
+          - name: sourceHref
+            label: Source link
+            type: string
+      - name: testimonials
+        label: Testimonials
+        type: object
+        list: true
+        fields:
+          - name: quote
+            label: Quote
+            type: text
+          - name: author
+            label: Author
+            type: string
+          - name: business
+            label: Business
+            type: string
+          - name: town
+            label: Town
+            type: string
+      - name: newsletter
+        label: The Round-up
         type: object
         fields:
           - name: eyebrow
@@ -139,20 +146,51 @@ content:
           - name: intro
             label: Introduction
             type: text
+          - name: cartoon
+            label: Cartoon image
+            type: image
           - name: cartoonAlt
             label: Cartoon description
             type: text
+          - name: cartoonWidth
+            label: Cartoon width
+            type: number
+          - name: cartoonHeight
+            label: Cartoon height
+            type: number
           - name: button
             label: Sign-up button
             type: string
           - name: note
             label: Note under the sign-up
             type: string
-          - name: guideLink
-            label: Guide page link
+      - name: aiGuide
+        label: The AI Guide
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow
             type: string
-          - name: pdfLink
-            label: PDF link
+          - name: heading
+            label: Heading
+            type: string
+          - name: intro
+            label: Introduction
+            type: text
+          - name: cartoon
+            label: Cartoon image
+            type: image
+          - name: cartoonAlt
+            label: Cartoon description
+            type: text
+          - name: cartoonWidth
+            label: Cartoon width
+            type: number
+          - name: cartoonHeight
+            label: Cartoon height
+            type: number
+          - name: linkLabel
+            label: Guide page link
             type: string
 
   - name: get-found
@@ -187,9 +225,18 @@ content:
         label: Introduction
         type: text
         list: true
+      - name: cartoon
+        label: Cartoon image
+        type: image
       - name: cartoonAlt
         label: Cartoon description
         type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
       - name: steps
         label: How the work happens
         type: object
@@ -301,7 +348,7 @@ content:
             type: text
 
   - name: guide
-    label: The Guide
+    label: The AI Guide
     type: file
     path: src/content/pages/guide.md
     operations:
@@ -325,15 +372,21 @@ content:
       - name: intro
         label: Introduction
         type: text
-      - name: searchlightButton
-        label: Searchlight button
-        type: string
       - name: pdfButton
         label: PDF button
         type: string
+      - name: cartoon
+        label: Cartoon image
+        type: image
       - name: cartoonAlt
         label: Cartoon description
         type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
       - name: insideHeading
         label: What's inside heading
         type: string
@@ -364,6 +417,18 @@ content:
         label: Website B
         type: text
         list: true
+      - name: cartoonStory
+        label: Picture This image
+        type: image
+      - name: cartoonStoryAlt
+        label: Picture This image description
+        type: text
+      - name: cartoonStoryWidth
+        label: Picture This image width
+        type: number
+      - name: cartoonStoryHeight
+        label: Picture This image height
+        type: number
       - name: cartoonKicker
         label: Picture This label
         type: string
@@ -385,9 +450,6 @@ content:
       - name: roundupBody
         label: Round-up introduction
         type: text
-      - name: roundupSearchlight
-        label: Searchlight sentence
-        type: text
       - name: newsletterHeading
         label: Sign-up heading
         type: string
@@ -397,6 +459,71 @@ content:
       - name: newsletterButton
         label: Sign-up button
         type: string
+      - name: searchlightHeading
+        label: Searchlight heading
+        type: string
+      - name: searchlightBody
+        label: Searchlight introduction
+        type: text
+      - name: searchlightButton
+        label: Searchlight button
+        type: string
+
+  - name: round-up
+    label: The Round-up
+    type: file
+    path: src/content/pages/round-up.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: cartoon
+        label: Cartoon image
+        type: image
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
+      - name: body
+        label: Page copy
+        type: rich-text
+      - name: newsletterHeading
+        label: Sign-up heading
+        type: string
+      - name: newsletterIntro
+        label: Sign-up introduction
+        type: text
+      - name: newsletterButton
+        label: Sign-up button
+        type: string
+      - name: searchlightPrompt
+        label: Searchlight sentence
+        type: text
+      - name: guidePrompt
+        label: AI Guide sentence
+        type: text
 
   - name: searchlight
     label: Searchlight Report
@@ -423,9 +550,18 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: cartoon
+        label: Cartoon image
+        type: image
       - name: cartoonAlt
         label: Cartoon description
         type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
       - name: formHeading
         label: Form heading
         type: string
@@ -471,9 +607,18 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: cartoon
+        label: Cartoon image
+        type: image
       - name: cartoonAlt
         label: Cartoon description
         type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
       - name: detailsHeading
         label: Details heading
         type: string

@@ -14,17 +14,29 @@ guidePdf: /guides/Youve_Seen_Every_Big_Shift.pdf
 guidePdfDownloadName: Youve_Seen_Every_Big_Shift.pdf
 footerLine: Regional NSW · Plain-English web & AI partner · hello@gobetween.au
 nav:
+  - href: /
+    label: Home
   - href: /get-found
     label: Get Found
   - href: /guide
-    label: The Guide
+    label: The AI Guide
+  - href: /round-up
+    label: The Round-up
   - href: /contact
     label: Contact
 footerLinks:
-  - href: /privacy
-    label: Privacy
+  - href: /
+    label: Home
+  - href: /get-found
+    label: Get Found
+  - href: /guide
+    label: The AI Guide
+  - href: /round-up
+    label: The Round-up
   - href: /contact
     label: Contact
+  - href: /privacy
+    label: Privacy
 forms:
   searchlight:
     businessName: Business name
@@ -34,8 +46,8 @@ forms:
     privacy: We only use these details to prepare your Searchlight Report or reply to you.
     privacyLink: Privacy Policy
     thanksHeading: Your welcome bonus
-    thanksBody: While Go Between prepares your free Searchlight Report, read You've Seen Big Shifts Before — a calm guide to this next change.
-    thanksButton: Read the free guide
+    thanksBody: While Go Between prepares your free Searchlight Report, read The AI Guide — a friendly introduction to AI for experienced business owners.
+    thanksButton: Read The AI Guide
   newsletter:
     email: Email address
     privacy: We only use your email to send The Round-up.
