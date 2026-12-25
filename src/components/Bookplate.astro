@@ -11,15 +11,18 @@ interface Props {
 const { src, alt, width, height, priority = false, caption } = Astro.props;
 ---
 
-<figure class="plate">
-  <img
-    src={src}
-    alt={alt}
-    width={width}
-    height={height}
-    fetchpriority={priority ? 'high' : undefined}
-    loading={priority ? 'eager' : 'lazy'}
-    decoding="async"
-  />
+<figure class="plate cartoon-cloud">
+  <div class="plate-cloud">
+    <span class="plate-wash" aria-hidden="true"></span>
+    <img
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      fetchpriority={priority ? 'high' : undefined}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </div>
   {caption && <figcaption class="cap">{caption}</figcaption>}
 </figure>
