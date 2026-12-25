@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Bookplate from '../components/Bookplate.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { getPage } from '../lib/pages';
 
@@ -14,6 +15,17 @@ const { Content } = await render(page);
     <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.heading}</h1>
     <p class="lede">{copy.intro}</p>
+    {
+      copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
+        <Bookplate
+          src={copy.cartoon}
+          alt={copy.cartoonAlt}
+          width={copy.cartoonWidth}
+          height={copy.cartoonHeight}
+          priority
+        />
+      )
+    }
   </section>
 
   <section class="col prose">

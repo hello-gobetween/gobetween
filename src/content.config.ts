@@ -150,6 +150,10 @@ const pages = defineCollection({
         eyebrow: z.string(),
         heading: z.string(),
         intro: z.string(),
+        cartoon: z.string().optional(),
+        cartoonAlt: z.string().optional(),
+        cartoonWidth: z.number().optional(),
+        cartoonHeight: z.number().optional(),
         button: z.string(),
         note: z.string().optional(),
       })

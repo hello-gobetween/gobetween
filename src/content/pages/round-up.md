@@ -4,6 +4,10 @@ description: Join The Round-up from Go Between. A short fortnightly email with o
 eyebrow: Fortnightly email
 heading: The Round-up
 intro: A short fortnightly email that contains one real business problem, one practical solution and zero hype.
+cartoon: /images/08_Round_Up.jpg
+cartoonAlt: Illustration of a business owner at her desk holding a freshly printed page, with a teal mug nearby, a smiling vintage computer, and a crumpled pile of discarded papers to one side.
+cartoonWidth: 1152
+cartoonHeight: 864
 newsletterHeading: Join The Round-up
 newsletterIntro: A short fortnightly email that contains one real business problem, one practical solution and zero hype. Unsubscribe any time by replying to any issue.
 newsletterButton: Send me The Round-up

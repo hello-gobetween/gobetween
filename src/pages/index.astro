@@ -68,7 +68,19 @@ if (!hero) {
           <p class="eyebrow">{newsletter.eyebrow}</p>
           <h3>{newsletter.heading}</h3>
           <p class="intro">{newsletter.intro}</p>
-          <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+          {
+            newsletter.cartoon && newsletter.cartoonAlt && newsletter.cartoonWidth && newsletter.cartoonHeight && (
+              <Bookplate
+                src={newsletter.cartoon}
+                alt={newsletter.cartoonAlt}
+                width={newsletter.cartoonWidth}
+                height={newsletter.cartoonHeight}
+              />
+            )
+          }
+          <div class="news-signup">
+            <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+          </div>
           {newsletter.note && <p class="note">{newsletter.note}</p>}
         </section>
       </>

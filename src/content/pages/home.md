@@ -33,6 +33,13 @@ newsletter:
   intro: >-
     A short fortnightly email that contains one real business problem, one
     practical solution and zero hype.
+  cartoon: /images/08_Round_Up.jpg
+  cartoonAlt: >-
+    Illustration of a business owner at her desk holding a freshly printed page,
+    with a teal mug nearby, a smiling vintage computer, and a crumpled pile of
+    discarded papers to one side.
+  cartoonWidth: 1152
+  cartoonHeight: 864
   button: Send me The Round-up
   note: Unsubscribe any time by replying to any issue.
 aiGuide:
@@ -90,7 +97,7 @@ One practical gap you can fix, so you can see what is worth doing next and what 
 
 It's free, there's no obligation, and a real person checks every report before it reaches you. If it turns out you're already doing well, we'll tell you that too, along with what you can safely leave alone.
 
-If you'd like to see where you stand, the form below takes a minute. The report uses real data and is checked by a real person. No strings, no obligation.
+If you'd like to see where you stand, the form below takes a minute.
 
 *With thanks,*
 

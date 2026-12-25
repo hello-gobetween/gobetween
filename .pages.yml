@@ -97,6 +97,18 @@ content:
           - name: intro
             label: Introduction
             type: text
+          - name: cartoon
+            label: Cartoon image
+            type: image
+          - name: cartoonAlt
+            label: Cartoon description
+            type: text
+          - name: cartoonWidth
+            label: Cartoon width
+            type: number
+          - name: cartoonHeight
+            label: Cartoon height
+            type: number
           - name: button
             label: Sign-up button
             type: string
@@ -433,6 +445,18 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: cartoon
+        label: Cartoon image
+        type: image
+      - name: cartoonAlt
+        label: Cartoon description
+        type: text
+      - name: cartoonWidth
+        label: Cartoon width
+        type: number
+      - name: cartoonHeight
+        label: Cartoon height
+        type: number
       - name: body
         label: Page copy
         type: rich-text
