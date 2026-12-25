@@ -29,25 +29,25 @@ searchlight:
   note: Free, no obligation · Checked by a real person in regional NSW
 newsletter:
   eyebrow: The Round-up
-  heading: Not ready for a report yet?
+  heading: Join The Round-up
   intro: >-
-    Sign up for The Round-up, a short fortnightly email that contains one real
-    business problem, one practical solution and zero hype.
+    A short fortnightly email that contains one real business problem, one
+    practical solution and zero hype.
   button: Send me The Round-up
   note: Unsubscribe any time by replying to any issue.
 aiGuide:
-  eyebrow: Free guide
+  eyebrow: FREE
   heading: The AI Guide
   intro: >-
-    A friendly introductory guide to AI for experienced business owners. Plain
-    English, no jargon, and a calm look at what is worth doing next.
+    Free. A friendly introductory guide to AI for experienced business owners.
+    Plain English, no jargon, and a calm look at what is worth doing next.
   cartoon: /images/07_Guide_Hero_Big_Shifts.jpg
   cartoonAlt: >-
     Illustration of a business owner smiling at a rotary phone and a smartphone
     on the desk beside a smiling vintage computer, with a tiny star above it.
   cartoonWidth: 1152
   cartoonHeight: 864
-  linkLabel: Read The AI Guide
+  linkLabel: Read the free AI Guide
 ---
 
 Hi there,
@@ -64,7 +64,7 @@ AI is the next shift and it's a big one. The good news is it doesn't require a l
 
 Go Between is based in regional NSW and always will be. We provide plain-English guidance, free reports and tools, plus practical paid solutions when you need them. We always start with evidence, not a pitch. The latest know-how, without the hoo-haa.
 
-The best place to start is a free Searchlight Report. It's a plain-English look at how AI assistants and Google find your business right now — and it matters, because 72% of Australian online searchers now use an AI assistant for at least some of their searches. That means when a local asks an AI assistant who to call in your town, your website and business details need to be doing the heavy lifting behind the scenes.
+> The best place to start is a free Searchlight Report. It's a plain-English look at how AI assistants and Google find your business right now — and it matters, because 72% of Australian online searchers now use an AI assistant for at least some of their searches. That means when a local asks an AI assistant who to call in your town, your website and business details need to be doing the heavy lifting behind the scenes.
 
 We use real data to show what Google and AI assistants actually say about your business, and we suggest practical next steps without adding overheads. Our free Searchlight Report answers five straightforward questions:
 
@@ -95,7 +95,3 @@ If you'd like to see where you stand, the form below takes a minute. The report 
 *With thanks,*
 
 *Go Between*
-
----
-
-Not ready for a report yet? Sign-up for **The Round-up**, a short fortnightly email that contains one real business problem, one practical solution and zero hype.

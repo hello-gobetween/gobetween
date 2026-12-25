@@ -1,10 +1,10 @@
 ---
 title: The AI Guide
 description: The AI Guide is a friendly, plain-English introduction to AI for experienced business owners. No jargon, and a calm look at what is worth doing next.
-eyebrow: Free guide
+eyebrow: FREE
 heading: The AI Guide
-intro: A friendly introductory guide to AI for experienced business owners. Many business owners have already adapted to significant technological changes. This calm, ten-minute read with a cuppa shows why AI fits the same pattern — and what is worth doing next.
-pdfButton: Download The AI Guide (PDF)
+intro: Free. A friendly introductory guide to AI for experienced business owners. Many business owners have already adapted to significant technological changes. This calm, ten-minute read with a cuppa shows why AI fits the same pattern — and what is worth doing next.
+pdfButton: Download the free AI Guide (PDF)
 cartoon: /images/07_Guide_Hero_Big_Shifts.jpg
 cartoonAlt: Illustration of a business owner smiling at a rotary phone and a smartphone on the desk beside a smiling vintage computer, with a tiny star above it.
 cartoonWidth: 1152

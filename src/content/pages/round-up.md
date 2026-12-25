@@ -5,7 +5,7 @@ eyebrow: Fortnightly email
 heading: The Round-up
 intro: A short fortnightly email that contains one real business problem, one practical solution and zero hype.
 newsletterHeading: Join The Round-up
-newsletterIntro: Leave your email and we will send The Round-up. Unsubscribe any time by replying to any issue.
+newsletterIntro: A short fortnightly email that contains one real business problem, one practical solution and zero hype. Unsubscribe any time by replying to any issue.
 newsletterButton: Send me The Round-up
 searchlightPrompt: If you would like a plain-English look at how customers find you now, start with the free
 guidePrompt: If you would rather read first, The AI Guide is a friendly introduction to AI for experienced business owners.
