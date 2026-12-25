@@ -60,7 +60,7 @@ You have a nagging feeling there's something you should be doing — or you migh
 
 Your instinct is right. And it's based on experience. You've lived through big changes before: computers, the internet, smartphones. Each time, you worked out what mattered and got on with it.
 
-AI is the next shift and it's a big one. The good news is it doesn't require a lot of new technical knowledge. It just requires a trusted source — someone who gives you information that's clear, reliable, and relevant to your business. How do customers find you? What tools are genuinely useful? What does this latest shift actually mean for a business like yours?
+AI is the next shift and it's a big one. The good news is it doesn't require a lot of new technical knowledge. It just requires a trusted source — somewhere to get information that's clear, reliable, and relevant to your business. How do customers find you? What tools are genuinely useful? What does this latest shift actually mean for a business like yours?
 
 Go Between is based in regional NSW and always will be. We provide plain-English guidance, free reports and tools, plus practical paid solutions when you need them. We always start with evidence, not a pitch. The latest know-how, without the hoo-haa.
 
