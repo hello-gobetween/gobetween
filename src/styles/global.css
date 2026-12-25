@@ -104,12 +104,48 @@ a:hover {
   display: flex;
   align-items: center;
   text-decoration: none;
+  color: #faf6ed;
 }
 
-.brand img,
-.footer-logo {
-  height: 42px;
-  width: auto;
+.brand:hover,
+.site-footer a.brand-home:hover {
+  color: #faf6ed;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.08em;
+  color: #faf6ed;
+  font-family: 'Fraunces', 'Newsreader', 'Iowan Old Style', serif;
+  font-optical-sizing: auto;
+  font-weight: 760;
+  font-variation-settings: 'SOFT' 100, 'opsz' 48, 'wght' 760;
+  font-size: 1.62rem;
+  letter-spacing: -0.028em;
+  line-height: 0.92;
+  white-space: nowrap;
+}
+
+.wordmark-star {
+  width: 0.42em;
+  height: 0.42em;
+  margin-top: -0.04em;
+  color: #ebd0a1;
+  flex: none;
+  overflow: visible;
+}
+
+.wordmark-light {
+  color: #1b0d24;
+}
+
+.wordmark-light .wordmark-star {
+  color: #bc8a46;
+}
+
+.site-footer .wordmark {
+  font-size: 1.42rem;
 }
 
 .nav-desktop {
@@ -915,12 +951,13 @@ textarea:focus {
 }
 
 @media (min-width: 760px) {
-  .brand img {
-    height: 50px;
+  .wordmark {
+    font-size: 1.92rem;
+    font-variation-settings: 'SOFT' 100, 'opsz' 64, 'wght' 760;
   }
 
-  .footer-logo {
-    height: 38px;
+  .site-footer .wordmark {
+    font-size: 1.58rem;
   }
 
   .stats {

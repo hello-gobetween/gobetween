@@ -1,5 +1,6 @@
 ---
-import { nav, site } from '../data/site';
+import Wordmark from './Wordmark.astro';
+import { nav } from '../data/site';
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 
@@ -12,7 +13,7 @@ function isCurrent(href: string) {
 <header class="site-header">
   <div class="bar">
     <a class="brand" href="/" aria-label="Go Between home">
-      <img src={site.logo} alt="Go Between" width="709" height="182" />
+      <Wordmark />
     </a>
 
     <nav class="nav-desktop" aria-label="Primary">
