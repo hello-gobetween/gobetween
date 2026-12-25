@@ -336,8 +336,20 @@ p {
   padding: 12px 0 2px;
 }
 
+/* The dry-brush mask leaves ~18% empty canvas under the lowest stroke.
+   Pull the homepage caption up so it sits just beneath that visible edge. */
+.hero .plate .cap,
+.hero .cartoon-cloud .cap {
+  margin-top: calc(-13.65% + 0.55rem);
+  padding: 0 0.35rem 0.1rem;
+  font-size: clamp(1.08rem, 2.15vw, 1.28rem);
+  line-height: 1.4;
+  color: #ebd0a1;
+  text-wrap: balance;
+}
+
 .letter {
-  padding: 4.2rem 0 0;
+  padding: 1.2rem 0 0;
 }
 
 .salute {
@@ -1001,6 +1013,17 @@ textarea:focus {
 @media (max-width: 759px) {
   .hero {
     padding-top: 2.6rem;
+    padding-bottom: 0.15rem;
+  }
+
+  .hero .plate .cap,
+  .hero .cartoon-cloud .cap {
+    margin-top: calc(-13.65% + 0.4rem);
+    font-size: 1.08rem;
+  }
+
+  .letter {
+    padding-top: 0.95rem;
   }
 
   .q,

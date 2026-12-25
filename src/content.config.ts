@@ -159,6 +159,7 @@ const pages = defineCollection({
         cartoonAlt: z.string().optional(),
         cartoonWidth: z.number().optional(),
         cartoonHeight: z.number().optional(),
+        cartoonCaption: z.string().optional(),
       })
       .optional(),
     searchlight: z
