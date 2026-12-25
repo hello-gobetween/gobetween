@@ -90,6 +90,7 @@ The editable files are:
 ## Brand and content
 
 - Colour tokens (Go Between 1B dark letter): `src/styles/tokens.css`
+- Homepage letter sits in a warm cream card; other sections use boxed cards. The dry-brush frame is reserved for the homepage Mustard Lady hero.
 - Editable page copy: `src/content/pages/`
 - Business details and form labels: `src/content/site.yml`
 - Logo and cartoons: `public/images/`

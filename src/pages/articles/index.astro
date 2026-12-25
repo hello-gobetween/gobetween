@@ -16,7 +16,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     <h1>{copy.heading}</h1>
     <p class="lede">{copy.intro}</p>
   </section>
-  <section class="col section-block">
+  <section class="col offer-card section-block">
     {
       articles.map((article) => (
         <a class="article-card" href={`/articles/${article.id}`}>

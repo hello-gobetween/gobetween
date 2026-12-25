@@ -9,24 +9,28 @@ const copy = page.data;
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/searchlight">
-  <section class="col page-hero">
-    <p class="eyebrow">{copy.eyebrow}</p>
-    <h1>{copy.heading}</h1>
-    <p class="lede">{copy.intro}</p>
+  <section class="wide page-hero split-hero">
+    <div class="split-copy">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1>{copy.heading}</h1>
+      <p class="lede">{copy.intro}</p>
+    </div>
     {
       copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
-        <Bookplate
-          src={copy.cartoon}
-          alt={copy.cartoonAlt}
-          width={copy.cartoonWidth}
-          height={copy.cartoonHeight}
-          priority
-        />
+        <div class="split-art">
+          <Bookplate
+            src={copy.cartoon}
+            alt={copy.cartoonAlt}
+            width={copy.cartoonWidth}
+            height={copy.cartoonHeight}
+            priority
+          />
+        </div>
       )
     }
   </section>
 
-  <section class="col section-block">
+  <section class="wide offer-card section-block">
     <SearchlightForm
       heading={copy.formHeading ?? 'Register for your free Searchlight Report'}
       intro={copy.formIntro ?? ''}

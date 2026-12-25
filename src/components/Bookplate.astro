@@ -6,13 +6,22 @@ interface Props {
   height: number;
   priority?: boolean;
   caption?: string;
+  variant?: 'brush' | 'frame';
 }
 
-const { src, alt, width, height, priority = false, caption } = Astro.props;
+const {
+  src,
+  alt,
+  width,
+  height,
+  priority = false,
+  caption,
+  variant = 'frame',
+} = Astro.props;
 ---
 
-<figure class="plate cartoon-cloud">
-  <div class="plate-brush">
+<figure class:list={['plate', 'cartoon-cloud', variant === 'brush' ? 'is-brush' : 'is-frame']}>
+  <div class:list={[variant === 'brush' ? 'plate-brush' : 'plate-frame']}>
     <img
       src={src}
       alt={alt}

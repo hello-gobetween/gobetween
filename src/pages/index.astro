@@ -36,139 +36,136 @@ if (!hero) {
           width={hero.cartoonWidth}
           height={hero.cartoonHeight}
           caption={hero.cartoonCaption}
+          variant="brush"
           priority
         />
       )
     }
   </section>
 
-  <article class="col letter">
-    <div class="letter-body">
-      <Content />
+  <article class="letter-sheet">
+    <div class="letter-card">
+      <div class="letter-body">
+        <Content />
+      </div>
     </div>
   </article>
 
   {
     showSearchlightForm && searchlight && (
-      <>
-        <section class="col form-block letter-follow" id="searchlight">
-          <p class="eyebrow">{searchlight.eyebrow}</p>
-          <SearchlightForm
-            heading={searchlight.heading}
-            intro={searchlight.intro}
-            button={searchlight.button}
-            note={searchlight.note}
-          />
-        </section>
-      </>
+      <section class="wide offer-card form-block" id="searchlight">
+        <p class="eyebrow">{searchlight.eyebrow}</p>
+        <SearchlightForm
+          heading={searchlight.heading}
+          intro={searchlight.intro}
+          button={searchlight.button}
+          note={searchlight.note}
+        />
+      </section>
     )
   }
 
   {
     showStatsSection && stats.length > 0 && (
-      <>
-        <div class="col"><hr class="rule" /></div>
-        <section class="col section-block" id="figures">
-          <p class="eyebrow">Verified figures</p>
-          <div class="stats">
-            {stats.map((stat) => (
-              <div class="stat">
-                <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
-                  {stat.figureLead && stat.figureJoin && stat.figureTail ? (
-                    <>
-                      {stat.figureLead}<small>{stat.figureJoin}</small>{stat.figureTail}
-                    </>
-                  ) : (
-                    stat.figure
-                  )}
-                </p>
-                <p>
-                  {stat.detail}
-                  <span class="source">
-                    <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
-                  </span>
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </>
+      <section class="wide offer-card section-block" id="figures">
+        <p class="eyebrow">Verified figures</p>
+        <div class="stats">
+          {stats.map((stat) => (
+            <div class="stat">
+              <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
+                {stat.figureLead && stat.figureJoin && stat.figureTail ? (
+                  <>
+                    {stat.figureLead}<small>{stat.figureJoin}</small>{stat.figureTail}
+                  </>
+                ) : (
+                  stat.figure
+                )}
+              </p>
+              <p>
+                {stat.detail}
+                <span class="source">
+                  <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
+                </span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     )
   }
 
   {
     showTestimonials && testimonials.length > 0 && (
-      <>
-        <div class="col"><hr class="rule" /></div>
-        <section class="col section-block" id="testimonials">
-          <p class="eyebrow">From business owners</p>
-          <div class="testimonial-list">
-            {testimonials.map((item) => (
-              <blockquote class="testimonial">
-                <p>{item.quote}</p>
-                <footer>
-                  {item.author}
-                  {item.business ? ` · ${item.business}` : ''}
-                  {item.town ? ` · ${item.town}` : ''}
-                </footer>
-              </blockquote>
-            ))}
-          </div>
-        </section>
-      </>
+      <section class="wide offer-card section-block" id="testimonials">
+        <p class="eyebrow">From business owners</p>
+        <div class="testimonial-list">
+          {testimonials.map((item) => (
+            <blockquote class="testimonial">
+              <p>{item.quote}</p>
+              <footer>
+                {item.author}
+                {item.business ? ` · ${item.business}` : ''}
+                {item.town ? ` · ${item.town}` : ''}
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
     )
   }
 
   {
     showNewsletterSection && newsletter && (
-      <>
-        <div class="col"><hr class="rule" /></div>
-        <section class="col news-block" id="round-up">
+      <section class="wide offer-card split-card" id="round-up">
+        <div class="split-copy">
           <p class="eyebrow">{newsletter.eyebrow}</p>
           <h3>{newsletter.heading}</h3>
           <p class="intro">{newsletter.intro}</p>
-          {
-            newsletter.cartoon && newsletter.cartoonAlt && newsletter.cartoonWidth && newsletter.cartoonHeight && (
+          <div class="news-signup">
+            <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+          </div>
+          {newsletter.note && <p class="note">{newsletter.note}</p>}
+        </div>
+        {
+          newsletter.cartoon && newsletter.cartoonAlt && newsletter.cartoonWidth && newsletter.cartoonHeight && (
+            <div class="split-art">
               <Bookplate
                 src={newsletter.cartoon}
                 alt={newsletter.cartoonAlt}
                 width={newsletter.cartoonWidth}
                 height={newsletter.cartoonHeight}
               />
-            )
-          }
-          <div class="news-signup">
-            <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
-          </div>
-          {newsletter.note && <p class="note">{newsletter.note}</p>}
-        </section>
-      </>
+            </div>
+          )
+        }
+      </section>
     )
   }
 
   {
     showGuideSection && aiGuide && (
-      <>
-        <div class="col"><hr class="rule" /></div>
-        <section class="col section-block" id="ai-guide">
+      <section class="wide offer-card split-card" id="ai-guide">
+        <div class="split-copy">
           <p class="eyebrow free-mark">{aiGuide.eyebrow}</p>
           <h3>{aiGuide.heading}</h3>
           <p class="intro">{aiGuide.intro}</p>
-          {
-            aiGuide.cartoon && aiGuide.cartoonAlt && aiGuide.cartoonWidth && aiGuide.cartoonHeight && (
+          <p class="guide-link">
+            <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
+          </p>
+        </div>
+        {
+          aiGuide.cartoon && aiGuide.cartoonAlt && aiGuide.cartoonWidth && aiGuide.cartoonHeight && (
+            <div class="split-art">
               <Bookplate
                 src={aiGuide.cartoon}
                 alt={aiGuide.cartoonAlt}
                 width={aiGuide.cartoonWidth}
                 height={aiGuide.cartoonHeight}
               />
-            )
-          }
-          <p class="guide-link">
-            <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
-          </p>
-        </section>
-      </>
+            </div>
+          )
+        }
+      </section>
     )
   }
 </BaseLayout>

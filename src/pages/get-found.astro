@@ -22,7 +22,7 @@ const faqSchema = {
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/get-found" extraSchema={faqSchema}>
-  <section class="col page-hero">
+  <section class="compare page-hero">
     <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.heading}</h1>
     <p class="subhead">{copy.lead}</p>
@@ -41,30 +41,28 @@ const faqSchema = {
     }
   </section>
 
-  <section class="col section-block" id="how-it-works">
-    <div class="stack-list">
+  <section class="compare offer-card section-block" id="how-it-works">
+    <div class="step-grid">
       {
         (copy.steps ?? []).map((step, index) => (
-          <article class="stack-item">
+          <article class="step-card">
             <div class="n">{String(index + 1).padStart(2, '0')}</div>
-            <div>
-              <h3>{step.title}</h3>
-              <p>{step.detail}</p>
-            </div>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
           </article>
         ))
       }
     </div>
   </section>
 
-  <section class="col section-block" id="pricing">
+  <section class="compare offer-card section-block" id="pricing">
     <p class="eyebrow">{copy.pricingEyebrow}</p>
     <h2>{copy.pricingHeading}</h2>
     <p class="price-note">{copy.pricingNote}</p>
-    <div class="price-list">
+    <div class="price-grid">
       {
         (copy.pricing ?? []).map((row) => (
-          <article class="price-item">
+          <article class="price-card">
             <h3>{row.offer}</h3>
             <p class="price">{row.price}</p>
             <p>{row.detail}</p>
@@ -79,17 +77,17 @@ const faqSchema = {
     </aside>
   </section>
 
-  <section class="col section-block" id="who-this-is-for">
+  <section class="compare offer-card section-block" id="who-this-is-for">
     <p class="eyebrow">{copy.fitEyebrow}</p>
     <h2>{copy.fitHeading}</h2>
-    <div class="fit-block">
-      <article>
+    <div class="fit-grid">
+      <article class="fit-card">
         <h3>{copy.builtHeading}</h3>
         <ul>
           {(copy.built ?? []).map((item) => <li>{item}</li>)}
         </ul>
       </article>
-      <article>
+      <article class="fit-card">
         <h3>{copy.notHeading}</h3>
         <ul>
           {(copy.notFor ?? []).map((item) => <li>{item}</li>)}
@@ -98,17 +96,16 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="col section-block" id="before-you-sign">
+  <section class="compare offer-card section-block" id="before-you-sign">
     <p class="eyebrow">{copy.questionsEyebrow}</p>
     <h2>{copy.questionsHeading}</h2>
     <p class="intro">{copy.questionsIntro}</p>
-    <div class="stack-list">
+    <div class="question-grid">
       {
         (copy.questions ?? []).map((row, index) => (
-          <article class="question-item">
-            <h3>
-              {index + 1}. {row.question}
-            </h3>
+          <article class="question-card">
+            <p class="question-index">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{row.question}</h3>
             <span class="compare-label">{copy.catchLabel}</span>
             <p>{row.catch}</p>
             <span class="compare-label">{copy.answerLabel}</span>
@@ -119,7 +116,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="col section-block" id="faq">
+  <section class="compare offer-card section-block" id="faq">
     <p class="eyebrow">{copy.faqEyebrow}</p>
     <h2>{copy.faqHeading}</h2>
     <div class="faq-list">

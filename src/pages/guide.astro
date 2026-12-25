@@ -10,7 +10,7 @@ const copy = page.data;
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/guide">
-  <section class="col page-hero">
+  <section class="wide page-hero">
     <p class="eyebrow free-mark">{copy.eyebrow}</p>
     <h1>{copy.heading}</h1>
     <p class="lede">{copy.intro}</p>
@@ -30,7 +30,7 @@ const copy = page.data;
     }
   </section>
 
-  <section class="col section-block">
+  <section class="wide offer-card section-block">
     <h2>{copy.insideHeading}</h2>
     <ol>
       {(copy.inside ?? []).map((item) => <li>{item}</li>)}
@@ -38,38 +38,44 @@ const copy = page.data;
     <p>{copy.insideNote}</p>
   </section>
 
-  <section class="col section-block">
+  <section class="wide offer-card section-block">
     <h2>{copy.pictureHeading}</h2>
     <p class="intro">{copy.pictureIntro}</p>
-    <article class="callout">
-      <h3>{copy.websiteATitle}</h3>
-      {(copy.websiteA ?? []).map((paragraph) => <p>{paragraph}</p>)}
-    </article>
-    <article class="callout" style="margin-top: 1rem;">
-      <h3>{copy.websiteBTitle}</h3>
-      {(copy.websiteB ?? []).map((paragraph) => <p>{paragraph}</p>)}
-    </article>
+    <div class="compare-pair">
+      <article class="callout">
+        <h3>{copy.websiteATitle}</h3>
+        {(copy.websiteA ?? []).map((paragraph) => <p>{paragraph}</p>)}
+      </article>
+      <article class="callout">
+        <h3>{copy.websiteBTitle}</h3>
+        {(copy.websiteB ?? []).map((paragraph) => <p>{paragraph}</p>)}
+      </article>
+    </div>
   </section>
 
-  <section class="col section-block" id="picture-this">
+  <section class="wide offer-card split-card section-block" id="picture-this">
     {
       copy.cartoonStory && copy.cartoonStoryAlt && copy.cartoonStoryWidth && copy.cartoonStoryHeight && (
-        <Bookplate
-          src={copy.cartoonStory}
-          alt={copy.cartoonStoryAlt}
-          width={copy.cartoonStoryWidth}
-          height={copy.cartoonStoryHeight}
-        />
+        <div class="split-art">
+          <Bookplate
+            src={copy.cartoonStory}
+            alt={copy.cartoonStoryAlt}
+            width={copy.cartoonStoryWidth}
+            height={copy.cartoonStoryHeight}
+          />
+        </div>
       )
     }
-    <p class="eyebrow" style="margin-top: 1.6rem;">{copy.cartoonKicker}</p>
-    <h2>{copy.cartoonHeading}</h2>
-    <p>{copy.cartoonBody}</p>
-    <p><strong>{copy.cartoonClose}</strong></p>
-    <p class="note" style="text-align: left;">{copy.cartoonNote}</p>
+    <div class="split-copy">
+      <p class="eyebrow">{copy.cartoonKicker}</p>
+      <h2>{copy.cartoonHeading}</h2>
+      <p>{copy.cartoonBody}</p>
+      <p><strong>{copy.cartoonClose}</strong></p>
+      <p class="note" style="text-align: left;">{copy.cartoonNote}</p>
+    </div>
   </section>
 
-  <section class="col section-block" id="round-up">
+  <section class="wide offer-card section-block" id="round-up">
     <h2>{copy.roundupHeading}</h2>
     <p class="intro">{copy.roundupBody}</p>
     <NewsletterForm
@@ -78,7 +84,7 @@ const copy = page.data;
     />
   </section>
 
-  <section class="col section-block" id="searchlight">
+  <section class="wide offer-card section-block" id="searchlight">
     <h2>{copy.searchlightHeading}</h2>
     <p class="intro">{copy.searchlightBody}</p>
     <p>
