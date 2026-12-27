@@ -71,6 +71,15 @@ content:
           - name: cartoonCaption
             label: Hero cartoon caption
             type: string
+          - name: ctaButton
+            label: Hero Searchlight button
+            type: string
+          - name: sampleReportButton
+            label: Hero sample report button
+            type: string
+          - name: trustStrip
+            label: Hero trust strip
+            type: string
       - name: body
         label: Homepage letter
         type: rich-text

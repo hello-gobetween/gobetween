@@ -2,9 +2,12 @@
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
+import OfferThumb from '../components/OfferThumb.astro';
 import SearchlightForm from '../components/SearchlightForm.astro';
+import SearchlightPreview from '../components/SearchlightPreview.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
 import { getPage } from '../lib/pages';
+import { offerThumbs } from '../lib/offerThumbs';
 
 const page = await getPage('home');
 const { title, description, hero, searchlight, newsletter, aiGuide } = page.data;
@@ -41,6 +44,13 @@ if (!hero) {
         />
       )
     }
+    <div class="hero-actions">
+      <div class="btn-row hero-cta-row">
+        <a class="btn" href="#searchlight">{hero.ctaButton ?? 'Get your free Searchlight Report'}</a>
+        <a class="btn btn-outline" href="/sample-report">{hero.sampleReportButton ?? 'See a sample report'}</a>
+      </div>
+      <p class="trust-strip">{hero.trustStrip ?? 'Free · No sales call · Reviewed in Uralla · Emailed within 2 business days'}</p>
+    </div>
   </section>
 
   <article class="letter-sheet">
@@ -54,7 +64,11 @@ if (!hero) {
   {
     showSearchlightForm && searchlight && (
       <section class="wide offer-card form-block" id="searchlight">
-        <p class="eyebrow">{searchlight.eyebrow}</p>
+        <div class="offer-head">
+          <OfferThumb {...offerThumbs.searchlight} />
+          <p class="eyebrow">{searchlight.eyebrow}</p>
+        </div>
+        <SearchlightPreview />
         <SearchlightForm
           heading={searchlight.heading}
           intro={searchlight.intro}
@@ -119,8 +133,9 @@ if (!hero) {
 
   {
     showNewsletterSection && newsletter && (
-      <section class="wide offer-card split-card" id="round-up">
-        <div class="split-copy">
+      <section class="wide offer-card offer-tile-card" id="round-up">
+        <OfferThumb {...offerThumbs.roundup} />
+        <div class="offer-tile-copy">
           <p class="eyebrow">{newsletter.eyebrow}</p>
           <h3>{newsletter.heading}</h3>
           <p class="intro">{newsletter.intro}</p>
@@ -129,26 +144,15 @@ if (!hero) {
           </div>
           {newsletter.note && <p class="note">{newsletter.note}</p>}
         </div>
-        {
-          newsletter.cartoon && newsletter.cartoonAlt && newsletter.cartoonWidth && newsletter.cartoonHeight && (
-            <div class="split-art">
-              <Bookplate
-                src={newsletter.cartoon}
-                alt={newsletter.cartoonAlt}
-                width={newsletter.cartoonWidth}
-                height={newsletter.cartoonHeight}
-              />
-            </div>
-          )
-        }
       </section>
     )
   }
 
   {
     showGuideSection && aiGuide && (
-      <section class="wide offer-card split-card" id="ai-guide">
-        <div class="split-copy">
+      <section class="wide offer-card offer-tile-card" id="ai-guide">
+        <OfferThumb {...offerThumbs.guide} />
+        <div class="offer-tile-copy">
           <p class="eyebrow free-mark">{aiGuide.eyebrow}</p>
           <h3>{aiGuide.heading}</h3>
           <p class="intro">{aiGuide.intro}</p>
@@ -156,18 +160,6 @@ if (!hero) {
             <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
           </p>
         </div>
-        {
-          aiGuide.cartoon && aiGuide.cartoonAlt && aiGuide.cartoonWidth && aiGuide.cartoonHeight && (
-            <div class="split-art">
-              <Bookplate
-                src={aiGuide.cartoon}
-                alt={aiGuide.cartoonAlt}
-                width={aiGuide.cartoonWidth}
-                height={aiGuide.cartoonHeight}
-              />
-            </div>
-          )
-        }
       </section>
     )
   }

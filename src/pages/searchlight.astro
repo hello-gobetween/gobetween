@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
 import SearchlightForm from '../components/SearchlightForm.astro';
+import SearchlightPreview from '../components/SearchlightPreview.astro';
 import { getPage } from '../lib/pages';
 
 const page = await getPage('searchlight');
@@ -31,6 +32,7 @@ const copy = page.data;
   </section>
 
   <section class="wide offer-card section-block">
+    <SearchlightPreview />
     <SearchlightForm
       heading={copy.formHeading ?? 'Register for your free Searchlight Report'}
       intro={copy.formIntro ?? ''}

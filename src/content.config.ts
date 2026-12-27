@@ -191,6 +191,9 @@ const pages = defineCollection({
         cartoonWidth: z.number().optional(),
         cartoonHeight: z.number().optional(),
         cartoonCaption: z.string().optional(),
+        ctaButton: z.string().optional(),
+        sampleReportButton: z.string().optional(),
+        trustStrip: z.string().optional(),
       })
       .optional(),
     searchlight: z

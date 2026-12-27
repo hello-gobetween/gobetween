@@ -22,6 +22,9 @@ hero:
   cartoonWidth: 1152
   cartoonHeight: 864
   cartoonCaption: Finally, plain-English web and AI advice for businesses.
+  ctaButton: Get your free Searchlight Report
+  sampleReportButton: See a sample report
+  trustStrip: Free · No sales call · Reviewed in Uralla · Emailed within 2 business days
 searchlight:
   eyebrow: Free Searchlight Report
   heading: See how customers find you

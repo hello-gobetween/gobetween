@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
+import OfferThumb from '../components/OfferThumb.astro';
 import { getPage } from '../lib/pages';
+import { pricingThumbs } from '../lib/offerThumbs';
 
 const page = await getPage('get-found');
 const copy = page.data;
@@ -61,8 +63,9 @@ const faqSchema = {
     <p class="price-note">{copy.pricingNote}</p>
     <div class="price-grid">
       {
-        (copy.pricing ?? []).map((row) => (
+        (copy.pricing ?? []).map((row, index) => (
           <article class="price-card">
+            {pricingThumbs[index] && <OfferThumb {...pricingThumbs[index]} />}
             <h3>{row.offer}</h3>
             <p class="price">{row.price}</p>
             <p>{row.detail}</p>
