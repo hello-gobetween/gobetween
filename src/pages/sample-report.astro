@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPage } from '../lib/pages';
+
+const page = await getPage('sample-report');
+const copy = page.data;
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/sample-report">
+  <section class="compare page-hero">
+    <p class="specimen-banner">{copy.banner}</p>
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h1>{copy.heading}</h1>
+    <p class="specimen-business">{copy.business}</p>
+    {copy.intro && <p class="lede">{Array.isArray(copy.intro) ? copy.intro.join(' ') : copy.intro}</p>}
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.summaryHeading}</h2>
+    <div class="glance-table" role="table" aria-label="At-a-glance summary">
+      <div class="glance-head" role="row">
+        <p role="columnheader">What we checked</p>
+        <p role="columnheader">Finding</p>
+      </div>
+      {
+        (copy.summary ?? []).map((row) => (
+          <div class="glance-row" role="row">
+            <p class="glance-label" role="cell">{row.checked}</p>
+            <p role="cell">{row.finding}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.promptsHeading}</h2>
+    <div class="prompt-list">
+      {
+        (copy.prompts ?? []).map((item, index) => (
+          <article class="prompt-card">
+            <p class="question-index">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{item.question}</h3>
+            <p><strong>What came back:</strong> {item.result}</p>
+            <p><strong>Why New England Plumbing was missed:</strong> {item.why}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.explanationHeading}</h2>
+    {(copy.explanation ?? []).map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.stepsHeading}</h2>
+    <div class="step-grid">
+      {
+        (copy.steps ?? []).map((step, index) => (
+          <article class="step-card">
+            <div class="n">{String(index + 1).padStart(2, '0')}</div>
+            <h3>{step.title}</h3>
+            <p>{step.detail}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="compare offer-card section-block specimen-cta">
+    <h2>{copy.ctaHeading}</h2>
+    <p>{copy.ctaBody}</p>
+    <p>
+      <a class="btn" href={copy.ctaHref ?? '/searchlight'}>{copy.ctaButton}</a>
+    </p>
+    <p class="note">{copy.ctaNote}</p>
+  </section>
+</BaseLayout>

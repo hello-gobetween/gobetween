@@ -44,6 +44,7 @@ Add these in the Cloudflare Pages project under **Settings → Environment varia
 
 - `/` — Home, with the letter, free Searchlight Report form, The Round-up, and The AI Guide
 - `/searchlight` — Searchlight Report registration page
+- `/sample-report` — Illustrative sample Searchlight Report for a fictional regional business
 - `/just-show-up` and `/snapshot` — Redirect to `/searchlight`
 - `/get-found` — Get Found in 2027: website refresh, pricing, and questions worth asking any provider
 - `/how-we-work` — Redirect to `/get-found`
@@ -71,7 +72,7 @@ The articles index and sitemap pick it up on the next build.
 
 ## Editing the copy
 
-Open this repository in [Pages CMS](https://app.pagescms.org). The editor reads `.pages.yml` and shows friendly sections for Home & Letter, Get Found, The AI Guide, The Round-up, Searchlight Report, Contact, Privacy, and Site Settings.
+Open this repository in [Pages CMS](https://app.pagescms.org). The editor reads `.pages.yml` and shows friendly sections for Home & Letter, Get Found, The AI Guide, The Round-up, Searchlight Report, Sample Searchlight Report, Contact, Privacy, and Site Settings.
 
 The homepage letter lives in the Markdown body of `src/content/pages/home.md`, so paragraphs, the five questions, and the Round-up teaser can be edited, added, removed, or reordered in the rich-text editor. Homepage sections can also be shown or hidden with the `show_hero_cartoon`, `show_searchlight_form`, `show_newsletter_section`, and `show_guide_section` switches.
 
@@ -82,6 +83,7 @@ The editable files are:
 - `src/content/pages/guide.md`
 - `src/content/pages/round-up.md`
 - `src/content/pages/searchlight.md`
+- `src/content/pages/sample-report.md`
 - `src/content/pages/contact.md`
 - `src/content/pages/privacy.md`
 - `src/content/site.yml`
@@ -97,7 +99,7 @@ The editable files are:
 - Security headers: `public/_headers`
 - Guide PDF: `public/guides/Youve_Seen_Every_Big_Shift.pdf`
 
-Australian English throughout. Pricing on the Get Found page is labelled as introductory draft AUD pricing.
+Australian English throughout. Pricing on the Get Found page is labelled as introductory AUD pricing.
 
 ## AI search files
 

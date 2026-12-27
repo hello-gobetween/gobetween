@@ -119,6 +119,37 @@ const pages = defineCollection({
     specialHeading: z.string().optional(),
     specialBody: z.string().optional(),
     specialButton: z.string().optional(),
+    specialSearchlightButton: z.string().optional(),
+    sampleReportButton: z.string().optional(),
+    banner: z.string().optional(),
+    business: z.string().optional(),
+    summaryHeading: z.string().optional(),
+    summary: z
+      .array(
+        z.object({
+          checked: z.string(),
+          finding: z.string(),
+        }),
+      )
+      .optional(),
+    promptsHeading: z.string().optional(),
+    prompts: z
+      .array(
+        z.object({
+          question: z.string(),
+          result: z.string(),
+          why: z.string(),
+        }),
+      )
+      .optional(),
+    explanationHeading: z.string().optional(),
+    explanation: z.array(z.string()).optional(),
+    stepsHeading: z.string().optional(),
+    ctaHeading: z.string().optional(),
+    ctaBody: z.string().optional(),
+    ctaButton: z.string().optional(),
+    ctaHref: z.string().optional(),
+    ctaNote: z.string().optional(),
     fitEyebrow: z.string().optional(),
     fitHeading: z.string().optional(),
     builtHeading: z.string().optional(),
@@ -169,6 +200,7 @@ const pages = defineCollection({
         intro: z.string(),
         button: z.string(),
         note: z.string(),
+        sampleReportButton: z.string().optional(),
       })
       .optional(),
     newsletter: z

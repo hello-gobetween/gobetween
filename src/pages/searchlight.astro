@@ -36,6 +36,9 @@ const copy = page.data;
       intro={copy.formIntro ?? ''}
       button={copy.formButton ?? 'Register for Searchlight Report'}
     />
+    <p class="sample-report-link">
+      <a class="btn btn-outline" href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
+    </p>
     <div class="callout" style="margin-top: 1.4rem;">
       <h2>{copy.getHeading}</h2>
       <ul>

@@ -27,9 +27,11 @@ searchlight:
   heading: See how customers find you
   intro: >-
     Tell us a little about your business and we'll prepare your free Searchlight
-    Report, checked by a real person in regional NSW.
+    Report, checked by a real person in regional NSW and delivered by email
+    within 2 business days.
   button: Request your free Searchlight Report
-  note: Free, no obligation · Checked by a real person in regional NSW
+  note: Free, no obligation · Checked by a real person in regional NSW · Emailed within 2 business days
+  sampleReportButton: See a sample report
 stats:
   - figure: 58%
     detail: >-
@@ -85,7 +87,7 @@ aiGuide:
 
 Hi there,
 
-## Does the below sound familiar?
+## Does this sound familiar?
 
 Hardly a week goes by without someone trying to sell you something new. A new website. An advertising package. Something to do with AI. Often from the city, and mostly in terms you don't quite understand.
 
@@ -97,7 +99,7 @@ AI is the next shift and it's a big one. The good news is it doesn't require a l
 
 Go Between is based in regional NSW and always will be. We provide plain-English guidance, free reports and tools, plus practical paid solutions when you need them. We always start with evidence, not a pitch. The latest know-how, without the hoo-haa.
 
-> The best place to start is a free Searchlight Report. It's a plain-English look at how AI assistants and Google find your business right now — and it matters, because 72% of Australian online searchers now use an AI assistant for at least some of their searches. That means when a local asks an AI assistant who to call in your town, your website and business details need to be doing the heavy lifting behind the scenes.
+> The best place to start is a free Searchlight Report. It's a plain-English look at how AI assistants and Google find your business right now — and it matters, because 72% of Australian online searchers now use an AI assistant for at least some of their searches. That means when a local asks an AI assistant who to call in your town, your website and business details need to give both Google and those assistants accurate facts to work with.
 
 We use real data to show what Google and AI assistants actually say about your business, and we suggest practical next steps without adding overheads. Our free Searchlight Report answers five straightforward questions:
 
@@ -121,7 +123,7 @@ Whether people can find you and contact you, explained in plain English.
 
 One practical gap you can fix, so you can see what is worth doing next and what you can leave alone.
 
-It's free, there's no obligation, and a real person checks every report before it reaches you. If it turns out you're already doing well, we'll tell you that too, along with what you can safely leave alone.
+It's free, there's no obligation, and a real person checks every report before it reaches you. Your Searchlight Report is delivered by email within 2 business days. If it turns out you're already doing well, we'll tell you that too, along with what you can safely leave alone.
 
 If you'd like to see where you stand, the form below takes a minute.
 

@@ -93,6 +93,9 @@ content:
           - name: note
             label: Note under the button
             type: string
+          - name: sampleReportButton
+            label: Sample report button
+            type: string
       - name: stats
         label: Verified figures
         type: object
@@ -282,6 +285,12 @@ content:
         type: text
       - name: specialButton
         label: New Year Special button
+        type: string
+      - name: specialSearchlightButton
+        label: Searchlight button beside the New Year Special
+        type: string
+      - name: sampleReportButton
+        label: Sample report button
         type: string
       - name: fitEyebrow
         label: Fit eyebrow
@@ -582,6 +591,108 @@ content:
         type: text
         list: true
       - name: getNote
+        label: Closing note
+        type: text
+      - name: sampleReportButton
+        label: Sample report button
+        type: string
+
+  - name: sample-report
+    label: Sample Searchlight Report
+    type: file
+    path: src/content/pages/sample-report.md
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: title
+        label: Browser title
+        type: string
+        required: true
+      - name: description
+        label: Search description
+        type: text
+        required: true
+      - name: eyebrow
+        label: Eyebrow
+        type: string
+      - name: heading
+        label: Heading
+        type: string
+      - name: banner
+        label: Illustrative banner
+        type: string
+      - name: business
+        label: Fictional business
+        type: string
+      - name: intro
+        label: Introduction
+        type: text
+      - name: summaryHeading
+        label: At-a-glance heading
+        type: string
+      - name: summary
+        label: At-a-glance findings
+        type: object
+        list: true
+        fields:
+          - name: checked
+            label: What we checked
+            type: string
+          - name: finding
+            label: Finding
+            type: text
+      - name: promptsHeading
+        label: Sample questions heading
+        type: string
+      - name: prompts
+        label: Sample questions
+        type: object
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: text
+          - name: result
+            label: What came back
+            type: text
+          - name: why
+            label: Why the business was missed
+            type: text
+      - name: explanationHeading
+        label: Explanation heading
+        type: string
+      - name: explanation
+        label: Plain-English explanation
+        type: text
+        list: true
+      - name: stepsHeading
+        label: First steps heading
+        type: string
+      - name: steps
+        label: Recommended first steps
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Step
+            type: string
+          - name: detail
+            label: Detail
+            type: text
+      - name: ctaHeading
+        label: Closing heading
+        type: string
+      - name: ctaBody
+        label: Closing introduction
+        type: text
+      - name: ctaButton
+        label: Closing button
+        type: string
+      - name: ctaHref
+        label: Closing button link
+        type: string
+      - name: ctaNote
         label: Closing note
         type: text
 

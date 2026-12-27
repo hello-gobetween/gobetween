@@ -73,7 +73,11 @@ const faqSchema = {
     <aside class="special">
       <h3>{copy.specialHeading}</h3>
       <p>{copy.specialBody}</p>
-      <a class="btn" href="/searchlight">{copy.specialButton}</a>
+      <div class="btn-row">
+        <a class="btn" href="/searchlight?offer=new-year-special">{copy.specialButton}</a>
+        <a class="btn btn-cookie" href="/searchlight">{copy.specialSearchlightButton ?? 'Request your free Searchlight Report'}</a>
+        <a class="btn btn-outline" href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
+      </div>
     </aside>
   </section>
 

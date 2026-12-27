@@ -71,9 +71,10 @@ export function bindEnquiryForm(form: HTMLFormElement) {
       return;
     }
 
+    const offer = values.offer === 'new-year-special' ? 'new-year-special' : '';
     const mailto = mailtoLink(
-      `Searchlight Report registration — ${businessName}`,
-      `Business name: ${businessName}\nTown / region: ${town}\nEmail: ${email}\nThe Round-up: ${values.newsletter ? 'Yes' : 'No'}`,
+      offer ? `New Year Special application — ${businessName}` : `Searchlight Report registration — ${businessName}`,
+      `Business name: ${businessName}\nTown / region: ${town}\nEmail: ${email}\nThe Round-up: ${values.newsletter ? 'Yes' : 'No'}${offer ? '\nOffer: New Year Special' : ''}`,
     );
 
     setStatus(form, 'Sending your request…', 'warn');
@@ -89,7 +90,14 @@ export function bindEnquiryForm(form: HTMLFormElement) {
         return;
       }
       if (response.ok && data.delivered) {
-        setStatus(form, data.message || 'Thanks. You are registered for your Searchlight Report. We will email it shortly.', 'ok');
+        setStatus(
+          form,
+          data.message ||
+            (offer
+              ? 'Thanks. Your New Year Special application is in. We will email you shortly.'
+              : 'Thanks. You are registered for your Searchlight Report. We will email it within 2 business days.'),
+          'ok',
+        );
         form.reset();
         showCheckupThanks(form);
         return;
