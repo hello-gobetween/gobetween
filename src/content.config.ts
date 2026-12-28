@@ -21,6 +21,69 @@ const pages = defineCollection({
     heading: z.string().optional(),
     lead: z.string().optional(),
     offerLine: z.string().optional(),
+    heroPrimaryButton: z.string().optional(),
+    heroSecondaryButton: z.string().optional(),
+    heroFacts: z.string().optional(),
+    stepsEyebrow: z.string().optional(),
+    closingHeading: z.string().optional(),
+    closingBody: z.string().optional(),
+    closingButton: z.string().optional(),
+    closingFacts: z.string().optional(),
+    statsKicker: z.string().optional(),
+    familiar: z
+      .object({
+        kicker: z.string(),
+        heading: z.string(),
+        paragraphs: z.array(z.string()),
+      })
+      .optional(),
+    validators: z
+      .object({
+        heading: z.string(),
+        ticks: z.array(z.string()),
+      })
+      .optional(),
+    help: z
+      .object({
+        kicker: z.string(),
+        heading: z.string(),
+        lede: z.string(),
+        offers: z.array(
+          z.object({
+            label: z.string(),
+            title: z.string(),
+            body: z.string(),
+            callout: z.string().optional(),
+            price: z.string().optional(),
+            linkLabel: z.string(),
+            href: z.string(),
+            tone: z.string().optional(),
+          }),
+        ),
+        footerPrompt: z.string(),
+        footerLink: z.string(),
+      })
+      .optional(),
+    howItWorks: z
+      .object({
+        kicker: z.string(),
+        heading: z.string(),
+        steps: z.array(
+          z.object({
+            title: z.string(),
+            detail: z.string(),
+          }),
+        ),
+      })
+      .optional(),
+    closing: z
+      .object({
+        heading: z.string(),
+        body: z.string(),
+        button: z.string(),
+        facts: z.string(),
+      })
+      .optional(),
     intro: z.union([z.string(), z.array(z.string())]).optional(),
     lede: z.string().optional(),
     effective: z.string().optional(),
@@ -119,6 +182,37 @@ const pages = defineCollection({
     specialHeading: z.string().optional(),
     specialBody: z.string().optional(),
     specialButton: z.string().optional(),
+    specialSearchlightButton: z.string().optional(),
+    sampleReportButton: z.string().optional(),
+    banner: z.string().optional(),
+    business: z.string().optional(),
+    summaryHeading: z.string().optional(),
+    summary: z
+      .array(
+        z.object({
+          checked: z.string(),
+          finding: z.string(),
+        }),
+      )
+      .optional(),
+    promptsHeading: z.string().optional(),
+    prompts: z
+      .array(
+        z.object({
+          question: z.string(),
+          result: z.string(),
+          why: z.string(),
+        }),
+      )
+      .optional(),
+    explanationHeading: z.string().optional(),
+    explanation: z.array(z.string()).optional(),
+    stepsHeading: z.string().optional(),
+    ctaHeading: z.string().optional(),
+    ctaBody: z.string().optional(),
+    ctaButton: z.string().optional(),
+    ctaHref: z.string().optional(),
+    ctaNote: z.string().optional(),
     fitEyebrow: z.string().optional(),
     fitHeading: z.string().optional(),
     builtHeading: z.string().optional(),
@@ -160,6 +254,10 @@ const pages = defineCollection({
         cartoonWidth: z.number().optional(),
         cartoonHeight: z.number().optional(),
         cartoonCaption: z.string().optional(),
+        ctaButton: z.string().optional(),
+        helpButton: z.string().optional(),
+        sampleReportButton: z.string().optional(),
+        trustStrip: z.string().optional(),
       })
       .optional(),
     searchlight: z
@@ -169,6 +267,20 @@ const pages = defineCollection({
         intro: z.string(),
         button: z.string(),
         note: z.string(),
+        sampleReportButton: z.string().optional(),
+        privacy: z.string().optional(),
+        thanksHeading: z.string().optional(),
+        thanksBody: z.string().optional(),
+        thanksButton: z.string().optional(),
+        closing: z.string().optional(),
+        questions: z
+          .array(
+            z.object({
+              title: z.string(),
+              detail: z.string(),
+            }),
+          )
+          .optional(),
       })
       .optional(),
     newsletter: z

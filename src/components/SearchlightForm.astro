@@ -8,6 +8,11 @@ interface Props {
   button: string;
   note?: string;
   showNewsletter?: boolean;
+  hideHeading?: boolean;
+  privacy?: string;
+  thanksHeading?: string;
+  thanksBody?: string;
+  thanksButton?: string;
 }
 
 const {
@@ -17,14 +22,25 @@ const {
   button,
   note,
   showNewsletter = true,
+  hideHeading = false,
+  privacy,
+  thanksHeading,
+  thanksBody,
+  thanksButton,
 } = Astro.props;
 
 const labels = forms.searchlight;
 ---
 
 <div class="form-shell">
-  <h3>{heading}</h3>
-  <p class="intro" data-form-intro>{intro}</p>
+  <div class="offer-banner" data-offer-banner hidden>
+    <p class="offer-banner-kicker">New Year Special application</p>
+    <p>
+      You are applying for the New Year Special. This form tells Go Between you want the waived-build offer, which is limited to our first 5 founding clients and has a 12-month Care plan term. You still own your domain and website. Standard Care plans remain month-to-month.
+    </p>
+  </div>
+  {!hideHeading && <h3 data-form-heading>{heading}</h3>}
+  {intro && <p class="intro" data-form-intro>{intro}</p>}
 <form class="form-card" id={id} method="post" action="/api/enquiry" data-endpoint="/api/enquiry" novalidate>
   <div class="form-grid">
     <label>
@@ -38,6 +54,11 @@ const labels = forms.searchlight;
     <label>
       {labels.email}
       <input type="email" name="email" autocomplete="email" required maxlength="120" />
+    </label>
+    <input type="hidden" name="offer" value="" data-offer-field />
+    <label class="checkbox" data-offer-check hidden>
+      <input type="checkbox" name="offerCheck" value="new-year-special" data-offer-checkbox />
+      <span>I am applying for the New Year Special</span>
     </label>
     {
       showNewsletter && (
@@ -53,18 +74,18 @@ const labels = forms.searchlight;
         <input type="text" name="companyWebsite" tabindex="-1" autocomplete="off" />
       </label>
     </div>
-    <button class="btn btn-block" type="submit">{button}</button>
+    <button class="btn btn-block" type="submit" data-form-button>{button}</button>
     {note && <p class="note">{note}</p>}
     <p class="form-privacy">
-      {labels.privacy}
+      {privacy ?? labels.privacy}
       <a href="/privacy">{labels.privacyLink}</a>
     </p>
   </div>
   <div class="form-thanks" data-thanks hidden>
-    <h3>{labels.thanksHeading}</h3>
-    <p>{labels.thanksBody}</p>
+    <h3>{thanksHeading ?? labels.thanksHeading}</h3>
+    <p>{thanksBody ?? labels.thanksBody}</p>
     <p>
-      <a class="btn" href="/guide">{labels.thanksButton}</a>
+      <a class="btn" href="/guide">{thanksButton ?? labels.thanksButton}</a>
     </p>
   </div>
   <p class="form-status" data-status role="status" aria-live="polite"></p>
@@ -74,7 +95,40 @@ const labels = forms.searchlight;
 <script>
   import { bindEnquiryForm } from '../scripts/forms';
 
+  const NEW_YEAR_OFFER = 'new-year-special';
+
+  function applyNewYearOffer(form: HTMLFormElement) {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('offer') !== NEW_YEAR_OFFER) return;
+
+    const shell = form.closest('.form-shell') ?? form;
+    const banner = shell.querySelector<HTMLElement>('[data-offer-banner]');
+    const heading = shell.querySelector<HTMLElement>('[data-form-heading]');
+    const intro = shell.querySelector<HTMLElement>('[data-form-intro]');
+    const button = form.querySelector<HTMLButtonElement>('[data-form-button]');
+    const offerField = form.querySelector<HTMLInputElement>('[data-offer-field]');
+    const offerCheck = form.querySelector<HTMLElement>('[data-offer-check]');
+    const offerCheckbox = form.querySelector<HTMLInputElement>('[data-offer-checkbox]');
+
+    if (banner) banner.hidden = false;
+    if (heading) heading.textContent = 'Apply for the New Year Special';
+    if (intro) {
+      intro.textContent =
+        'Send your business name, town, and best email. This application is marked as a New Year Special request so it is clear to you and to Go Between.';
+    }
+    if (button) button.textContent = 'Apply for the New Year Special';
+    if (offerField) offerField.value = NEW_YEAR_OFFER;
+    if (offerCheck) offerCheck.hidden = false;
+    if (offerCheckbox) {
+      offerCheckbox.checked = true;
+      offerCheckbox.addEventListener('change', () => {
+        if (offerField) offerField.value = offerCheckbox.checked ? NEW_YEAR_OFFER : '';
+      });
+    }
+  }
+
   document.querySelectorAll<HTMLFormElement>('form[data-endpoint="/api/enquiry"]').forEach((form) => {
+    applyNewYearOffer(form);
     bindEnquiryForm(form);
   });
 </script>

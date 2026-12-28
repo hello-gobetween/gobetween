@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
+import OfferThumb from '../components/OfferThumb.astro';
 import { getPage } from '../lib/pages';
+import { pricingThumbs } from '../lib/offerThumbs';
 
 const page = await getPage('get-found');
 const copy = page.data;
-const intro = Array.isArray(copy.intro) ? copy.intro : copy.intro ? [copy.intro] : [];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -25,9 +26,15 @@ const faqSchema = {
   <section class="compare page-hero">
     <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.heading}</h1>
-    <p class="subhead">{copy.lead}</p>
-    <p class="pull">{copy.offerLine}</p>
-    {intro.map((paragraph) => <p class="intro">{paragraph}</p>)}
+    <p class="lede">{copy.lead}</p>
+    <div class="btn-row">
+      <a class="btn" href="/searchlight">{copy.heroPrimaryButton ?? 'Get your free Searchlight Report'}</a>
+      <a class="btn btn-outline" href="#pricing">{copy.heroSecondaryButton ?? 'See pricing'}</a>
+    </div>
+    <p class="hero-sample-link">
+      <a href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
+    </p>
+    {copy.heroFacts && <p class="trust-strip">{copy.heroFacts}</p>}
     {
       copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
         <Bookplate
@@ -42,6 +49,8 @@ const faqSchema = {
   </section>
 
   <section class="compare offer-card section-block" id="how-it-works">
+    <p class="eyebrow">{copy.stepsEyebrow}</p>
+    <h2>{copy.stepsHeading}</h2>
     <div class="step-grid">
       {
         (copy.steps ?? []).map((step, index) => (
@@ -61,8 +70,9 @@ const faqSchema = {
     <p class="price-note">{copy.pricingNote}</p>
     <div class="price-grid">
       {
-        (copy.pricing ?? []).map((row) => (
+        (copy.pricing ?? []).map((row, index) => (
           <article class="price-card">
+            {pricingThumbs[index] && <OfferThumb {...pricingThumbs[index]} />}
             <h3>{row.offer}</h3>
             <p class="price">{row.price}</p>
             <p>{row.detail}</p>
@@ -73,7 +83,10 @@ const faqSchema = {
     <aside class="special">
       <h3>{copy.specialHeading}</h3>
       <p>{copy.specialBody}</p>
-      <a class="btn" href="/searchlight">{copy.specialButton}</a>
+      <div class="btn-row">
+        <a class="btn" href="/searchlight?offer=new-year-special">{copy.specialButton}</a>
+        <a class="btn btn-outline" href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
+      </div>
     </aside>
   </section>
 
@@ -128,6 +141,17 @@ const faqSchema = {
           </details>
         ))
       }
+    </div>
+  </section>
+
+  <section class="closing-band" id="start">
+    <div class="wide">
+      <h2>{copy.closingHeading}</h2>
+      <p>{copy.closingBody}</p>
+      <p>
+        <a class="btn" href="/searchlight">{copy.closingButton}</a>
+      </p>
+      <p class="trust-strip">{copy.closingFacts}</p>
     </div>
   </section>
 </BaseLayout>

@@ -1,0 +1,14 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  tone: 'searchlight' | 'roundup' | 'guide' | 'review' | 'refresh' | 'assistant' | 'care';
+  focus?: string;
+}
+
+const { src, alt, tone, focus = 'center 32%' } = Astro.props;
+---
+
+<span class:list={['offer-thumb', `offer-thumb--${tone}`]}>
+  <img src={src} alt={alt} width="124" height="124" loading="lazy" decoding="async" style={`object-position: ${focus};`} />
+</span>

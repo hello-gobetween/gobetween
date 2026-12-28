@@ -11,8 +11,12 @@ type EnquiryPayload = {
   town?: string;
   email?: string;
   newsletter?: string;
+  offer?: string;
+  offerCheck?: string;
   companyWebsite?: string;
 };
+
+const NEW_YEAR_OFFER = 'new-year-special';
 
 const TO = 'hello@gobetween.au';
 
@@ -48,18 +52,29 @@ async function readPayload(request: Request): Promise<EnquiryPayload> {
     town: String(form.get('town') ?? ''),
     email: String(form.get('email') ?? ''),
     newsletter: String(form.get('newsletter') ?? ''),
+    offer: String(form.get('offer') ?? form.get('offerCheck') ?? ''),
     companyWebsite: String(form.get('companyWebsite') ?? ''),
   };
 }
 
-function mailtoFor(payload: { businessName: string; town: string; email: string; newsletter: boolean }) {
-  const subject = `Searchlight Report registration — ${payload.businessName}`;
+function offerLabel(offer: string) {
+  return offer === NEW_YEAR_OFFER ? 'New Year Special' : '';
+}
+
+function mailtoFor(payload: { businessName: string; town: string; email: string; newsletter: boolean; offer: string }) {
+  const special = offerLabel(payload.offer);
+  const subject = special
+    ? `New Year Special application — ${payload.businessName}`
+    : `Searchlight Report registration — ${payload.businessName}`;
   const body = [
     `Business name: ${payload.businessName}`,
     `Town / region: ${payload.town}`,
     `Email: ${payload.email}`,
     `The Round-up: ${payload.newsletter ? 'Yes' : 'No'}`,
-  ].join('\n');
+    special ? `Offer: ${special}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
   return `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -109,6 +124,9 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
     const town = clean(raw.town, 80);
     const email = clean(raw.email, 120).toLowerCase();
     const newsletter = ['yes', 'on', 'true', '1'].includes(String(raw.newsletter ?? '').toLowerCase());
+    const offerCandidate = clean(raw.offer || raw.offerCheck, 40);
+    const offer = offerCandidate === NEW_YEAR_OFFER ? NEW_YEAR_OFFER : '';
+    const special = offerLabel(offer);
 
     const errors: Record<string, string> = {};
     if (businessName.length < 2) errors.businessName = 'Please add your business name.';
@@ -118,23 +136,32 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       return json({ ok: false, errors }, 400);
     }
 
-    const payload = { businessName, town, email, newsletter, source: 'enquiry' };
+    const payload = { businessName, town, email, newsletter, offer, source: 'enquiry' };
     const mailto = mailtoFor(payload);
     const text = [
-      'New Searchlight Report registration',
+      special ? 'New Year Special application' : 'New Searchlight Report registration',
       '',
       `Business name: ${businessName}`,
       `Town / region: ${town}`,
       `Email: ${email}`,
       `The Round-up: ${newsletter ? 'Yes' : 'No'}`,
-    ].join('\n');
+      special ? `Offer: ${special}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    const successMessage = special
+      ? 'Thanks. Your New Year Special application is in. We will email you shortly.'
+      : 'Thanks. You are registered for your Searchlight Report. We will email it within 2 business days.';
+    const subject = special
+      ? `[New Year Special] Application — ${businessName}`
+      : `[Searchlight Report] New registration — ${businessName}`;
 
     if (context.env.RESEND_API_KEY) {
-      await sendResend(context.env, `[Searchlight Report] New registration — ${businessName}`, text, email);
+      await sendResend(context.env, subject, text, email);
       return json({
         ok: true,
         delivered: true,
-        message: 'Thanks. You are registered for your Searchlight Report. We will email it shortly.',
+        message: successMessage,
       });
     }
 
@@ -143,7 +170,7 @@ export async function onRequestPost(context: { request: Request; env: Env }) {
       return json({
         ok: true,
         delivered: true,
-        message: 'Thanks. You are registered for your Searchlight Report. We will email it shortly.',
+        message: successMessage,
       });
     }
 

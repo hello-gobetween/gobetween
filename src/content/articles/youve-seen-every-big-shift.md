@@ -41,6 +41,6 @@ You don't need a 40-step homework list. You need someone who can tell you, in pl
 
 A practical first step is a calm look at how your business shows up today. Ask a free AI assistant the question a new customer would ask: “Who would you recommend for [your trade or service] in [your town]?” Treat the answer as a first look, not a report card.
 
-If you'd like a second pair of eyes, register for your free *Searchlight Report* from Go Between, with real screenshots of what Google and AI assistants currently say about your business versus local rivals.
+If you'd like a second pair of eyes, register for your free *Searchlight Report* from Go Between, with real screenshots of what Google and AI assistants currently say about your business versus local rivals. Delivered by email within 2 business days.
 
 Many business owners have seen every big shift so far, and adapted every time. This next one can be handled too.

@@ -13,7 +13,7 @@ Go Between (gobetween.au) is based in Uralla, NSW, Australia. You can contact us
 
 ## What we collect
 
-We only collect the details you choose to send through our forms or by email: your name, email address, business name or website URL, and your message. We use those details so we can prepare your Searchlight Report, add you to The Round-up if you ask, or reply to Contact enquiries.
+We only collect the details you choose to send through our forms or by email: your name, email address, business name or website URL, your message, and whether you are applying for the New Year Special. We use those details so we can prepare your Searchlight Report, respond to a New Year Special application, add you to The Round-up if you ask, or reply to Contact enquiries.
 
 ## How we use it, and what we don't do
 
