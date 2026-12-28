@@ -404,6 +404,9 @@ content:
       - name: heroSecondaryButton
         label: Hero secondary button
         type: string
+      - name: heroTrust
+        label: Hero trust line
+        type: string
       - name: heroFacts
         label: Hero facts line
         type: string
@@ -466,6 +469,12 @@ content:
           - name: detail
             label: What you get
             type: text
+          - name: linkLabel
+            label: Optional link label
+            type: string
+          - name: href
+            label: Optional link
+            type: string
       - name: specialHeading
         label: New Year Special heading
         type: string
@@ -721,7 +730,14 @@ content:
         type: number
       - name: body
         label: Page copy
-        type: rich-text
+        type: text
+      - name: issueHeading
+        label: Example issues heading
+        type: string
+      - name: issueTopics
+        label: Example issue topics
+        type: text
+        list: true
       - name: newsletterHeading
         label: Sign-up heading
         type: string
@@ -731,12 +747,27 @@ content:
       - name: newsletterButton
         label: Sign-up button
         type: string
-      - name: searchlightPrompt
-        label: Searchlight sentence
+      - name: startHeading
+        label: Start here heading
+        type: string
+      - name: searchlightHeading
+        label: Searchlight heading
+        type: string
+      - name: searchlightBody
+        label: Searchlight introduction
         type: text
-      - name: guidePrompt
-        label: AI Guide sentence
+      - name: searchlightButton
+        label: Searchlight button
+        type: string
+      - name: guideHeading
+        label: AI Guide heading
+        type: string
+      - name: guideBody
+        label: AI Guide introduction
         type: text
+      - name: guideLinkLabel
+        label: AI Guide link
+        type: string
 
   - name: searchlight
     label: Searchlight Report
@@ -763,6 +794,9 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: trustStrip
+        label: Trust line
+        type: string
       - name: cartoon
         label: Cartoon image
         type: image
@@ -784,6 +818,9 @@ content:
       - name: formButton
         label: Form button
         type: string
+      - name: formNote
+        label: Note under the button
+        type: string
       - name: getHeading
         label: What you get heading
         type: string
@@ -794,9 +831,6 @@ content:
       - name: getNote
         label: Closing note
         type: text
-      - name: sampleReportButton
-        label: Sample report button
-        type: string
 
   - name: sample-report
     label: Sample Searchlight Report
@@ -1070,6 +1104,9 @@ content:
                 type: text
               - name: privacy
                 label: Privacy note
+                type: text
+              - name: privacyOffer
+                label: Privacy note for the New Year Special
                 type: text
               - name: thanksHeading
                 label: Thank-you heading

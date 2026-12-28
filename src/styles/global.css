@@ -1,16 +1,18 @@
 @import './tokens.css';
 
-@import '@fontsource/newsreader/latin-400.css';
-@import '@fontsource/newsreader/latin-500.css';
-@import '@fontsource/newsreader/latin-400-italic.css';
-@import '@fontsource/newsreader/latin-500-italic.css';
+@import '@fontsource/fraunces/latin-400.css';
+@import '@fontsource/fraunces/latin-500.css';
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/fraunces/latin-800.css';
+@import '@fontsource/fraunces/latin-400-italic.css';
+@import '@fontsource/fraunces/latin-500-italic.css';
 @import '@fontsource/instrument-sans/latin-400.css';
 @import '@fontsource/instrument-sans/latin-500.css';
 @import '@fontsource/instrument-sans/latin-600.css';
 @import '@fontsource/instrument-sans/latin-700.css';
 
 :root {
-  --font-display: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
   --font-ui: 'Instrument Sans', 'Segoe UI', sans-serif;
   --col: 720px;
   --letter: 800px;
@@ -135,10 +137,9 @@ a:hover {
   align-items: flex-start;
   gap: 0.08em;
   color: #faf6ed;
-  font-family: 'Fraunces', 'Newsreader', 'Iowan Old Style', serif;
+  font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-weight: 760;
-  font-variation-settings: 'SOFT' 100, 'opsz' 48, 'wght' 760;
+  font-weight: 800;
   font-size: 1.62rem;
   letter-spacing: -0.028em;
   line-height: 0.92;
@@ -169,7 +170,8 @@ a:hover {
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.05rem;
+  flex-wrap: nowrap;
 }
 
 .nav-desktop a,
@@ -177,6 +179,10 @@ a:hover {
   color: var(--gb-cookie);
   text-decoration: none;
   font-size: 1rem;
+}
+
+.nav-desktop a {
+  white-space: nowrap;
 }
 
 .nav-desktop a[aria-current='page'],
@@ -501,9 +507,14 @@ p {
   font-weight: 700;
 }
 
-.searchlight-layout {
+.searchlight-layout,
+.searchlight-page-layout {
   display: grid;
   gap: 1.3rem;
+}
+
+.searchlight-page-layout .searchlight-preview {
+  margin-bottom: 0;
 }
 
 .searchlight-questions {
@@ -1185,7 +1196,29 @@ textarea:focus {
 }
 
 .price-card .offer-thumb {
-  grid-row: 1 / span 3;
+  grid-row: 1 / span 4;
+}
+
+.price-card-link {
+  margin: 0.7rem 0 0;
+}
+
+.price-card-link a {
+  color: var(--gb-cookie);
+  font-weight: 600;
+}
+
+.roundup-issues h2 {
+  margin-top: 0;
+}
+
+.roundup-issues ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.roundup-issues li + li {
+  margin-top: 0.55rem;
 }
 
 .searchlight-preview {
@@ -1808,6 +1841,10 @@ textarea:focus {
   .step-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .step-grid-four {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 980px) {
@@ -1827,9 +1864,25 @@ textarea:focus {
   }
 
   .familiar-block,
-  .searchlight-layout {
+  .searchlight-layout,
+  .searchlight-page-layout {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     align-items: start;
+  }
+
+  .searchlight-page-layout .searchlight-preview {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .searchlight-page-layout .form-shell {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .searchlight-page-layout .callout {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .stats-cards,

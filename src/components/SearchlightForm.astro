@@ -77,7 +77,9 @@ const labels = forms.searchlight;
     <button class="btn btn-block" type="submit" data-form-button>{button}</button>
     {note && <p class="note">{note}</p>}
     <p class="form-privacy">
-      {privacy ?? labels.privacy}
+      <span data-form-privacy data-privacy-default={privacy ?? labels.privacy} data-privacy-offer={labels.privacyOffer ?? labels.privacy}>
+        {privacy ?? labels.privacy}
+      </span>
       <a href="/privacy">{labels.privacyLink}</a>
     </p>
   </div>
@@ -109,8 +111,10 @@ const labels = forms.searchlight;
     const offerField = form.querySelector<HTMLInputElement>('[data-offer-field]');
     const offerCheck = form.querySelector<HTMLElement>('[data-offer-check]');
     const offerCheckbox = form.querySelector<HTMLInputElement>('[data-offer-checkbox]');
+    const privacy = shell.querySelector<HTMLElement>('[data-form-privacy]');
 
     if (banner) banner.hidden = false;
+    if (privacy?.dataset.privacyOffer) privacy.textContent = privacy.dataset.privacyOffer;
     if (heading) heading.textContent = 'Apply for the New Year Special';
     if (intro) {
       intro.textContent =
@@ -123,6 +127,11 @@ const labels = forms.searchlight;
       offerCheckbox.checked = true;
       offerCheckbox.addEventListener('change', () => {
         if (offerField) offerField.value = offerCheckbox.checked ? NEW_YEAR_OFFER : '';
+        if (privacy) {
+          privacy.textContent = offerCheckbox.checked
+            ? (privacy.dataset.privacyOffer ?? privacy.dataset.privacyDefault ?? privacy.textContent)
+            : (privacy.dataset.privacyDefault ?? privacy.textContent);
+        }
       });
     }
   }

@@ -47,6 +47,6 @@ export const pricingThumbs = [
   offerThumbs.searchlight,
   offerThumbs.review,
   offerThumbs.refresh,
-  offerThumbs.assistant,
   offerThumbs.care,
+  offerThumbs.assistant,
 ];

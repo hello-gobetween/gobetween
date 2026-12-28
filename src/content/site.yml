@@ -16,10 +16,10 @@ footerLine: Regional NSW · Plain-English web & AI partner · hello@gobetween.au
 nav:
   - href: /
     label: Home
+  - href: /searchlight
+    label: Searchlight Report
   - href: /get-found
     label: Get Found
-  - href: /guide
-    label: The AI Guide
   - href: /round-up
     label: The Round-up
   - href: /contact
@@ -43,7 +43,8 @@ forms:
     town: Town / region
     email: Best email
     newsletter: Also send me The Round-up, a short fortnightly email. One real business problem, one practical solution, zero hype.
-    privacy: We only use these details to prepare your Searchlight Report, respond to a New Year Special application, or reply to you.
+    privacy: We only use these details to prepare your Searchlight Report or reply to you.
+    privacyOffer: We only use these details to prepare your Searchlight Report, respond to a New Year Special application, or reply to you.
     privacyLink: Privacy Policy
     thanksHeading: Your welcome bonus
     thanksBody: While Go Between prepares your free Searchlight Report, read The AI Guide — a friendly introduction to AI for experienced business owners. Your report is delivered by email within 2 business days.

@@ -95,7 +95,7 @@ help:
   offers:
     - label: Plain-English review
       title: Full Beam Review
-      body: A full page-by-page review of your website, Google Business Profile and 3 local competitors across Google and AI search, with a prioritised action plan you can tackle yourself or hand to us.
+      body: A full page-by-page review of your website, Google Business Profile and 3 named local competitors across Google and AI search, with a prioritised action plan you can tackle yourself or hand to us.
       notes:
         - The free report gives you five answers and one gap to fix. The Full Beam Review goes page by page and gives you a prioritised action plan.
         - Standalone review (not credited towards a rebuild).
@@ -115,7 +115,7 @@ help:
       tone: refresh
     - label: Ongoing care
       title: Care & Keep-Ahead
-      body: Ongoing care for your website, including small monthly edits and a plain-English report every 90 days, so there’s someone looking after it who doesn’t disappear.
+      body: Hosting included, plus ongoing care for your website, including small monthly edits and a plain-English report every 90 days, so there’s someone looking after it who doesn’t disappear.
       price: A$99 a month
       linkLabel: See what’s included →
       href: /get-found
