@@ -854,6 +854,9 @@ content:
       - name: heading
         label: Heading
         type: string
+      - name: tagline
+        label: Tagline
+        type: string
       - name: banner
         label: Illustrative banner
         type: string
@@ -862,6 +865,15 @@ content:
         type: string
       - name: shortName
         label: Short business name
+        type: string
+      - name: checkedLine
+        label: Checked line
+        type: string
+      - name: pdfHref
+        label: PDF link
+        type: string
+      - name: pdfButton
+        label: PDF button
         type: string
       - name: intro
         label: Introduction
@@ -892,14 +904,27 @@ content:
         list: true
         fields:
           - name: checked
-            label: What we checked
+            label: Question
             type: string
+          - name: detail
+            label: What we checked
+            type: text
           - name: finding
             label: Finding
             type: text
+      - name: workingHeading
+        label: What's already working heading
+        type: string
+      - name: working
+        label: What's already working
+        type: text
+        list: true
       - name: promptsHeading
         label: Sample questions heading
         type: string
+      - name: promptsNote
+        label: Sample questions footnote
+        type: text
       - name: prompts
         label: Sample questions
         type: object
@@ -911,8 +936,37 @@ content:
           - name: result
             label: What came back
             type: text
+          - name: whyLabel
+            label: Why or what helped label
+            type: string
           - name: why
             label: Why the business was missed
+            type: text
+      - name: competitorsHeading
+        label: Competitor snapshot heading
+        type: string
+      - name: competitorNote
+        label: Competitor snapshot note
+        type: text
+      - name: competitors
+        label: Competitor snapshot
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Clinic
+            type: string
+          - name: gbpServices
+            label: Google Business Profile services
+            type: text
+          - name: treatments
+            label: Plain-text treatments
+            type: text
+          - name: nearbyTowns
+            label: Nearby towns listed
+            type: text
+          - name: aiAnswers
+            label: Sampled AI answers
             type: text
       - name: explanationHeading
         label: Explanation heading
@@ -929,6 +983,36 @@ content:
         type: string
       - name: gapDetail
         label: Practical gap detail
+        type: text
+      - name: gapSteps
+        label: Practical gap steps
+        type: text
+        list: true
+      - name: gapLeaveAlone
+        label: What can wait
+        type: text
+      - name: helpHeading
+        label: Help later heading
+        type: string
+      - name: helpIntro
+        label: Help later introduction
+        type: text
+      - name: helpOffers
+        label: Help later offers
+        type: object
+        list: true
+        fields:
+          - name: offer
+            label: Offer
+            type: string
+          - name: price
+            label: Price
+            type: string
+          - name: detail
+            label: Detail
+            type: text
+      - name: specialNote
+        label: New Year Special note
         type: text
       - name: ctaHeading
         label: Closing heading

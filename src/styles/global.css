@@ -1388,6 +1388,115 @@ textarea:focus {
   padding-inline: 1.3rem;
 }
 
+.sample-report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.sample-report-toolbar .btn {
+  width: auto;
+}
+
+.sample-report-toolbar .specimen-banner {
+  margin: 0;
+}
+
+.sample-report-tagline {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--gb-cookie);
+}
+
+.sample-report-checked {
+  margin: 0 0 0.8rem;
+  color: var(--gb-soft);
+  font-size: 0.95rem;
+}
+
+.sample-working,
+.gap-steps {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.sample-working li + li,
+.gap-steps li + li {
+  margin-top: 0.45rem;
+}
+
+.sample-footnote {
+  margin-top: 1rem;
+}
+
+.competitor-scroll-hint {
+  display: none;
+  margin: 0.4rem 0 0;
+  color: var(--gb-soft);
+  font-size: 0.92rem;
+}
+
+.competitor-table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+@media (max-width: 759px) {
+  .competitor-scroll-hint {
+    display: block;
+  }
+}
+
+.competitor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.competitor-table th,
+.competitor-table td {
+  padding: 0.7rem 0.65rem;
+  border-top: 1px solid var(--gb-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.competitor-table thead th {
+  color: var(--gb-cookie);
+  font-weight: 700;
+}
+
+.sample-help-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.sample-help-grid article {
+  background: var(--gb-raised);
+  border: 1px solid var(--gb-card-line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+}
+
+.sample-help-grid h3,
+.sample-help-grid p {
+  margin: 0;
+}
+
+.sample-help-grid .price {
+  margin: 0.25rem 0 0.4rem;
+}
+
+@media (min-width: 760px) {
+  .sample-help-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
@@ -1831,6 +1940,11 @@ textarea:focus {
   .glance-row {
     grid-template-columns: minmax(12rem, 0.42fr) 1fr;
     align-items: start;
+  }
+
+  .glance-table-report .glance-head,
+  .glance-table-report .glance-row {
+    grid-template-columns: minmax(11rem, 0.34fr) minmax(10rem, 0.32fr) 1fr;
   }
 
   .glance-head {

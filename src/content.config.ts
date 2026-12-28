@@ -220,20 +220,55 @@ const pages = defineCollection({
       .array(
         z.object({
           checked: z.string(),
+          detail: z.string().optional(),
           finding: z.string(),
         }),
       )
       .optional(),
     promptsHeading: z.string().optional(),
+    promptsNote: z.string().optional(),
     prompts: z
       .array(
         z.object({
           question: z.string(),
           result: z.string(),
+          whyLabel: z.string().optional(),
           why: z.string(),
         }),
       )
       .optional(),
+    tagline: z.string().optional(),
+    checkedLine: z.string().optional(),
+    pdfHref: z.string().optional(),
+    workingHeading: z.string().optional(),
+    working: z.array(z.string()).optional(),
+    competitorsHeading: z.string().optional(),
+    competitorNote: z.string().optional(),
+    competitors: z
+      .array(
+        z.object({
+          name: z.string(),
+          gbpServices: z.string(),
+          treatments: z.string(),
+          nearbyTowns: z.string(),
+          aiAnswers: z.string(),
+        }),
+      )
+      .optional(),
+    gapSteps: z.array(z.string()).optional(),
+    gapLeaveAlone: z.string().optional(),
+    helpHeading: z.string().optional(),
+    helpIntro: z.string().optional(),
+    helpOffers: z
+      .array(
+        z.object({
+          offer: z.string(),
+          price: z.string(),
+          detail: z.string(),
+        }),
+      )
+      .optional(),
+    specialNote: z.string().optional(),
     explanationHeading: z.string().optional(),
     explanation: z.array(z.string()).optional(),
     stepsHeading: z.string().optional(),
