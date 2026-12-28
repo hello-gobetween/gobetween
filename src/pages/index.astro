@@ -173,9 +173,9 @@ const helpThumbs = {
               {offer.tone && offer.tone in helpThumbs && <OfferThumb {...helpThumbs[offer.tone as keyof typeof helpThumbs]} />}
               <p class="eyebrow">{offer.label}</p>
               <h3>{offer.title}</h3>
+              {offer.price && <p class="price">{offer.price}</p>}
               <p>{offer.body}</p>
               {offer.callout && <p class="help-callout">{offer.callout}</p>}
-              {offer.price && <p class="price">{offer.price}</p>}
               <p>
                 <a href={offer.href}>{offer.linkLabel}</a>
               </p>

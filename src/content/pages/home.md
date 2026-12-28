@@ -69,10 +69,7 @@ validators:
 searchlight:
   eyebrow: Free Searchlight Report
   heading: See how customers find you.
-  intro: >-
-    A plain-English look at how customers find your business on Google and AI
-    search, and what is worth doing next. It explains what was checked, so you
-    can see where you stand without a sales call.
+  intro: A quick 5-question snapshot of how customers find you on Google and AI search, plus one practical gap to fix. Emailed within 2 business days, no sales call.
   button: Request your free Searchlight Report
   note: Free, no obligation · Emailed within 2 business days · No sales call
   sampleReportButton: See a sample report
@@ -103,29 +100,30 @@ help:
   offers:
     - label: Clean site you own
       title: Website & AI-Ready Refresh
-      body: A clean, mobile-friendly website that you own outright, domain included. No WordPress, and no lock-in.
-      callout: "New Year Special: for up to 5 early clients, the build fee is waived when you take a 12-month Care & Keep-Ahead term."
+      body: A clean, mobile-friendly website (up to 5 pages) that you own outright, domain included. No WordPress, and no lock-in.
+      callout: "New Year Special: build fee waived for up to 5 early clients on a 12-month Care & Keep-Ahead plan."
+      price: A$1,490
       linkLabel: See what’s included →
       href: /get-found
       tone: refresh
     - label: Ongoing care
       title: Care & Keep-Ahead
-      body: Ongoing care for your website, including a plain-English report every 90 days, so there’s someone looking after it who doesn’t disappear.
-      price: A$99–$149 a month
+      body: Ongoing care for your website, including small monthly edits and a plain-English report every 90 days, so there’s someone looking after it who doesn’t disappear.
+      price: A$99 a month
       linkLabel: See what’s included →
       href: /get-found
       tone: care
     - label: Plain-English review
-      title: Website & Visibility Review
-      body: A plain-English review of your website and how customers find you on Google and AI search.
-      price: A$250–$450
+      title: Full Beam Review
+      body: A full page-by-page review of your website, Google Business Profile and 3 local competitors across Google and AI search, with a prioritised action plan you can tackle yourself or hand to us. Standalone review (not credited towards a rebuild).
+      price: A$249
       linkLabel: See what’s included →
       href: /get-found
       tone: review
-    - label: Add-on
+    - label: Add-on · with Care & Keep-Ahead
       title: After-hours Enquiry Assistant
       body: Answers after-hours enquiries using only the facts you approve, and passes anything else to you.
-      price: +A$350–$500
+      price: A$249 setup
       linkLabel: See what’s included →
       href: /get-found
       tone: assistant

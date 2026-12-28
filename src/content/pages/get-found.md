@@ -23,25 +23,25 @@ steps:
     detail: Care & Keep-Ahead keeps your site looked after, handles small monthly edits, and sends a plain-English report every 90 days on your visibility, local competitors and practical next steps.
 pricingEyebrow: Clear AUD pricing
 pricingHeading: Clear pricing, in Australian dollars
-pricingNote: Prices are ranges, so you can see the shape of the work before you enquire. Your quote is confirmed in plain English before any work starts.
+pricingNote: Simple fixed prices in Australian dollars, so you know what things cost before you enquire. Your scope is confirmed in plain English before any work starts.
 pricing:
   - offer: Searchlight Report
     price: Free
-    detail: A plain-English look at how customers find your business on Google and AI search, emailed within 2 business days. No sales call.
-  - offer: Website & Visibility Review
-    price: A$250–$450
-    detail: A plain-English review of your website, how customers find you on Google and AI search, and your local competitors, with a priority list of what to do next.
+    detail: A quick 5-question snapshot of how customers find you on Google and AI search, plus one practical gap to fix. Emailed within 2 business days, no sales call.
+  - offer: Full Beam Review
+    price: A$249
+    detail: A full page-by-page audit of your website, Google Business Profile and 3 named local competitors across Google and AI search, delivered as a prioritised fix list you can tackle yourself, hand to your current web person, or bring to us. Standalone fixed-price review (not credited towards a rebuild).
   - offer: Website & AI-Ready Refresh
-    price: A clean, mobile-friendly website, up to 5 pages, that you own outright.
-    detail: "New Year Special: for up to 5 early clients, the build fee is waived when you take a 12-month Care & Keep-Ahead term."
+    price: A$1,490
+    detail: "A clean, mobile-friendly website (up to 5 pages) that you own outright, domain included. New Year Special: build fee waived for up to 5 early clients on a 12-month Care & Keep-Ahead plan."
   - offer: After-hours Enquiry Assistant
-    price: +A$350–$500
-    detail: An add-on that answers after-hours enquiries using only the facts you approve, and passes anything else to you.
+    price: A$249 setup
+    detail: An add-on with Care & Keep-Ahead that answers after-hours enquiries using only the facts you approve, and passes anything else to you.
   - offer: Care & Keep-Ahead
-    price: A$99–$149 a month
+    price: A$99 a month
     detail: Hosting, small monthly edits, and a plain-English report every 90 days on your visibility, local competitors and practical next steps.
 specialHeading: New Year Special
-specialBody: For up to 5 early clients, the Website & AI-Ready Refresh build fee is waived when you take a 12-month Care & Keep-Ahead term at A$99–$149 a month.
+specialBody: For up to 5 early clients, the A$1,490 Website & AI-Ready Refresh build fee is waived when you take a 12-month Care & Keep-Ahead plan at A$99 a month.
 specialButton: Get your free Searchlight Report
 fitEyebrow: A good fit matters
 fitHeading: Who this is for, and who it isn’t

@@ -74,7 +74,7 @@ const faqSchema = {
           <article class="price-card">
             {pricingThumbs[index] && <OfferThumb {...pricingThumbs[index]} />}
             <h3>{row.offer}</h3>
-            <p class:list={['price', { 'price-copy': row.price.length > 28 }]}>{row.price}</p>
+            <p class="price">{row.price}</p>
             <p>{row.detail}</p>
           </article>
         ))

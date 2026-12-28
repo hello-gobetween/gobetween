@@ -19,7 +19,7 @@ export const offerThumbs = {
   },
   review: {
     src: '/images/06_Searchlight_Hero.jpg',
-    alt: 'Illustration of a business owner checking a local map, used for the website and visibility review.',
+    alt: 'Illustration of a business owner checking a local map, used for the Full Beam Review.',
     tone: 'review' as const,
     focus: '78% 62%',
   },

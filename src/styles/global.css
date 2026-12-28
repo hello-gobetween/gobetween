@@ -533,14 +533,22 @@ p {
   margin-bottom: 0.7rem;
 }
 
-.help-card .price {
-  margin: 0.7rem 0;
+.help-card {
+  display: flex;
+  flex-direction: column;
 }
 
-.price-copy {
-  font-size: 1.15rem;
-  line-height: 1.35;
-  color: var(--gb-cream);
+.help-card h3 {
+  min-height: 2.5em;
+}
+
+.help-card .price {
+  margin: 0.15rem 0 0.7rem;
+}
+
+.help-card > p:last-child {
+  margin-top: auto;
+  padding-top: 0.85rem;
 }
 
 .how-band {
@@ -1433,6 +1441,10 @@ textarea:focus {
 .step-card h3 {
   margin: 0 0 0.35rem;
   font-size: 1.45rem;
+}
+
+.price-card h3 {
+  min-height: 2.5em;
 }
 
 .price {
