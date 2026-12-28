@@ -138,7 +138,7 @@ howItWorks:
     - title: 2. We prepare your Searchlight Report.
       detail: A real person in regional NSW checks it, and we email it within 2 business days. It explains what was checked, in plain English. There’s no sales call.
     - title: 3. You decide what happens next.
-      detail: Keep the report and act on it yourself, or ask us for a hand with any of the options above.
+      detail: Keep the report and act on it yourself, or ask us for a hand with any of the options below.
 newsletter:
   eyebrow: The Round-up
   heading: Join The Round-up

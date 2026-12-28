@@ -162,6 +162,25 @@ const helpThumbs = {
   }
 
   {
+    howItWorks && (
+      <section class="how-band" id="how-it-works">
+        <div class="wide">
+          <p class="eyebrow">{howItWorks.kicker}</p>
+          <h2>{howItWorks.heading}</h2>
+          <div class="how-grid">
+            {(howItWorks.steps ?? []).map((step) => (
+              <article>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
     help && (
       <section class="wide section-block" id="help">
         <p class="eyebrow">{help.kicker}</p>
@@ -185,25 +204,6 @@ const helpThumbs = {
         <p class="help-footer">
           {help.footerPrompt} <a href="#searchlight">{help.footerLink}</a>
         </p>
-      </section>
-    )
-  }
-
-  {
-    howItWorks && (
-      <section class="how-band" id="how-it-works">
-        <div class="wide">
-          <p class="eyebrow">{howItWorks.kicker}</p>
-          <h2>{howItWorks.heading}</h2>
-          <div class="how-grid">
-            {(howItWorks.steps ?? []).map((step) => (
-              <article>
-                <h3>{step.title}</h3>
-                <p>{step.detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </section>
     )
   }
