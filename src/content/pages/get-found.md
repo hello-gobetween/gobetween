@@ -27,7 +27,7 @@ pricingNote: Simple fixed prices in Australian dollars, so you know what things 
 pricing:
   - offer: Searchlight Report
     price: Free
-    detail: A quick 5-question snapshot of how customers find you on Google and AI search, plus one practical gap to fix. Emailed within 2 business days, no sales call.
+    detail: Answers to five practical questions about how customers find you on Google and AI search, plus one practical gap to fix. Emailed within 2 business days, no sales call.
   - offer: Full Beam Review
     price: A$249
     detail: A full page-by-page audit of your website, Google Business Profile and 3 named local competitors across Google and AI search, delivered as a prioritised fix list you can tackle yourself, hand to your current web person, or bring to us. Standalone fixed-price review (not credited towards a rebuild).

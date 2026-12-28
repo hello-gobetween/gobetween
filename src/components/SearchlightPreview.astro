@@ -1,21 +1,25 @@
 ---
+import { getPage } from '../lib/pages';
+
+const page = await getPage('sample-report');
+const copy = page.data;
+const rows = copy.previewRows ?? [];
 ---
 
 <aside class="searchlight-preview" aria-label="Illustrative Searchlight Report preview">
-  <p class="searchlight-preview-badge">Example · New England Plumbing (Armidale, NSW — illustrative)</p>
+  {copy.previewKicker && <p class="searchlight-preview-kicker">{copy.previewKicker}</p>}
+  <p class="searchlight-preview-badge">
+    {copy.previewTitle ?? 'Example · Stringybark Physio (Armidale, NSW). A made-up business, for illustration only.'}
+  </p>
   <dl class="searchlight-preview-rows">
-    <div>
-      <dt>Google Business Profile</dt>
-      <dd>Hours and phone correct, service areas narrow</dd>
-    </div>
-    <div>
-      <dt>Sampled AI recommendations</dt>
-      <dd>Missing from 3 of 4 local searches</dd>
-    </div>
-    <div>
-      <dt>First fix</dt>
-      <dd>List emergency call-out hours and nearby towns clearly</dd>
-    </div>
+    {
+      rows.map((row) => (
+        <div>
+          <dt>{row.label}</dt>
+          <dd>{row.value}</dd>
+        </div>
+      ))
+    }
   </dl>
   <p class="searchlight-preview-link">
     <a href="/sample-report">Read the full sample report →</a>

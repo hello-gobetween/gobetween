@@ -54,6 +54,7 @@ const pages = defineCollection({
             title: z.string(),
             body: z.string(),
             callout: z.string().optional(),
+            notes: z.array(z.string()).optional(),
             price: z.string().optional(),
             linkLabel: z.string(),
             href: z.string(),
@@ -74,6 +75,12 @@ const pages = defineCollection({
             detail: z.string(),
           }),
         ),
+      })
+      .optional(),
+    notReady: z
+      .object({
+        kicker: z.string(),
+        heading: z.string(),
       })
       .optional(),
     closing: z
@@ -186,6 +193,17 @@ const pages = defineCollection({
     sampleReportButton: z.string().optional(),
     banner: z.string().optional(),
     business: z.string().optional(),
+    shortName: z.string().optional(),
+    previewKicker: z.string().optional(),
+    previewTitle: z.string().optional(),
+    previewRows: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        }),
+      )
+      .optional(),
     summaryHeading: z.string().optional(),
     summary: z
       .array(
@@ -208,6 +226,9 @@ const pages = defineCollection({
     explanationHeading: z.string().optional(),
     explanation: z.array(z.string()).optional(),
     stepsHeading: z.string().optional(),
+    gapHeading: z.string().optional(),
+    gapTitle: z.string().optional(),
+    gapDetail: z.string().optional(),
     ctaHeading: z.string().optional(),
     ctaBody: z.string().optional(),
     ctaButton: z.string().optional(),
@@ -265,6 +286,10 @@ const pages = defineCollection({
         eyebrow: z.string(),
         heading: z.string(),
         intro: z.string(),
+        plusTitle: z.string().optional(),
+        plusDetail: z.string().optional(),
+        formHeading: z.string().optional(),
+        formIntro: z.string().optional(),
         button: z.string(),
         note: z.string(),
         sampleReportButton: z.string().optional(),

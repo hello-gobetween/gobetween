@@ -4,6 +4,7 @@ import { getPage } from '../lib/pages';
 
 const page = await getPage('sample-report');
 const copy = page.data;
+const missedName = copy.shortName ?? 'this business';
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/sample-report">
@@ -42,7 +43,7 @@ const copy = page.data;
             <p class="question-index">{String(index + 1).padStart(2, '0')}</p>
             <h3>{item.question}</h3>
             <p><strong>What came back:</strong> {item.result}</p>
-            <p><strong>Why New England Plumbing was missed:</strong> {item.why}</p>
+            <p><strong>Why {missedName} was missed:</strong> {item.why}</p>
           </article>
         ))
       }
@@ -54,20 +55,17 @@ const copy = page.data;
     {(copy.explanation ?? []).map((paragraph) => <p>{paragraph}</p>)}
   </section>
 
-  <section class="compare offer-card section-block">
-    <h2>{copy.stepsHeading}</h2>
-    <div class="step-grid">
-      {
-        (copy.steps ?? []).map((step, index) => (
-          <article class="step-card">
-            <div class="n">{String(index + 1).padStart(2, '0')}</div>
-            <h3>{step.title}</h3>
-            <p>{step.detail}</p>
-          </article>
-        ))
-      }
-    </div>
-  </section>
+  {
+    copy.gapHeading && (
+      <section class="compare offer-card section-block">
+        <h2>{copy.gapHeading}</h2>
+        <article class="gap-card">
+          {copy.gapTitle && <h3>{copy.gapTitle}</h3>}
+          {copy.gapDetail && <p>{copy.gapDetail}</p>}
+        </article>
+      </section>
+    )
+  }
 
   <section class="compare offer-card section-block specimen-cta">
     <h2>{copy.ctaHeading}</h2>

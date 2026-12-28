@@ -5,7 +5,7 @@ description: >-
   with a free Searchlight Report, join The Round-up, or read The AI Guide.
 show_hero_cartoon: true
 show_searchlight_form: true
-show_stats_section: true
+show_stats_section: false
 show_testimonials: false
 show_newsletter_section: true
 show_guide_section: true
@@ -14,9 +14,9 @@ hero:
   headline: The latest know-how without the
   headlineEmphasis: hoo-haa.
   subhead: >-
-    Straight-talking help for business owners who want to see how customers find
-    them, and what is worth doing next. Start with a free Searchlight Report
-    that explains what was checked, in plain English.
+    Get a free Searchlight Report. We check how customers find you on Google and
+    AI search, and email you the answers in plain English, with one practical
+    gap to fix.
   cartoon: /images/05_Home_Hero_Mustard_Lady.jpg
   cartoonAlt: >-
     Illustration of a business owner in a mustard jacket at her desk, chin on
@@ -26,15 +26,8 @@ hero:
   cartoonHeight: 864
   cartoonCaption: Finally, plain-English web and AI advice for businesses.
   ctaButton: Get your free Searchlight Report
-  helpButton: See how we can help
   sampleReportButton: See a sample report
   trustStrip: Free · Emailed within 2 business days · No sales call
-familiar:
-  kicker: Does this sound familiar?
-  heading: Someone is always selling the next thing.
-  paragraphs:
-    - "Hardly a week goes by without someone trying to sell you something new. A new website. An advertising package. Something to do with AI. Often from the city, and mostly in terms you don’t quite understand."
-    - "You’ve lived through big changes before: computers, the internet, smartphones. Each time, you worked out what mattered and got on with it. AI is the next shift, and you don’t need a lot of new technical knowledge to handle it. You need a trusted source that’s clear, reliable and relevant to your business."
 statsKicker: Verified figures
 stats:
   - figure: 58%
@@ -58,18 +51,20 @@ stats:
       compared with when it doesn’t.
     sourceLabel: Pew Research Center, July 2025 (U.S. study)
     sourceHref: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
-validators:
-  heading: Straight-talking advice, backed by real data.
-  ticks:
-    - A report that explains what was checked, and what it means
-    - Checked by a real person in regional NSW
-    - We start with evidence, not a pitch
-    - You own your website and domain
-    - No lock-in
 searchlight:
   eyebrow: Free Searchlight Report
   heading: See how customers find you.
-  intro: A quick 5-question snapshot of how customers find you on Google and AI search, plus one practical gap to fix. Emailed within 2 business days, no sales call.
+  intro: >-
+    Answers to five practical questions about how customers find you on Google
+    and AI search, plus one practical gap to fix. There’s no quiz to fill in. We
+    do the checking and email you the results within 2 business days. No sales
+    call.
+  plusTitle: "Plus: one practical gap to fix."
+  plusDetail: The one fix that will help most, so you know where to start.
+  formHeading: Ask for yours
+  formIntro: >-
+    Three details, about a minute. There’s no quiz to fill in. We do the
+    checking.
   button: Request your free Searchlight Report
   note: Free, no obligation · Emailed within 2 business days · No sales call
   sampleReportButton: See a sample report
@@ -79,29 +74,41 @@ searchlight:
   thanksButton: Read the free guide
   closing: >-
     It’s free, there’s no obligation, and a real person checks every report
-    before it reaches you. If it turns out you’re already doing well, we’ll tell
-    you that too, along with what you can safely leave alone.
+    before it reaches you. If you’re already doing well, we’ll tell you that
+    too.
   questions:
-    - title: 01 — Am I AI ready?
-      detail: Whether your business shows up when locals ask an AI assistant who to call, and whether the details are right.
-    - title: 02 — Is my website the best that it can be?
+    - title: 01. Am I AI ready?
+      detail: Whether your business shows up when locals ask an AI assistant who to go to, and whether the details are right.
+    - title: 02. Is my website the best that it can be?
       detail: Whether it works well on a phone, explains what you do quickly, and makes it easy for a local to get in touch.
-    - title: 03 — What are my competitors doing?
+    - title: 03. What are my competitors doing?
       detail: Which nearby businesses are showing up, and what customers and AI assistants are being told about them.
-    - title: 04 — Is my marketing working?
-      detail: Whether people can find you and contact you, explained in plain English.
-    - title: 05 — Am I doing what I need to stay current in 2027?
-      detail: One practical gap you can fix, so you can see what is worth doing next and what you can leave alone.
+    - title: 04. Is my Google listing doing its job?
+      detail: Whether your Google Business Profile has the right hours, phone number and service areas, so locals can reach you.
+    - title: 05. Am I doing what I need to stay current in 2027?
+      detail: What is worth doing next, and what you can safely leave alone.
 testimonials: []
 help:
   kicker: When you want a hand
   heading: Help with your website, if and when you want it.
   lede: The Searchlight Report is free, and you can stop there. If you’d like a hand afterwards, these are the ways we can help. Prices are in Australian dollars.
   offers:
+    - label: Plain-English review
+      title: Full Beam Review
+      body: A full page-by-page review of your website, Google Business Profile and 3 local competitors across Google and AI search, with a prioritised action plan you can tackle yourself or hand to us.
+      notes:
+        - The free report gives you five answers and one gap to fix. The Full Beam Review goes page by page and gives you a prioritised action plan.
+        - Standalone review (not credited towards a rebuild).
+      price: A$249
+      linkLabel: See what’s included →
+      href: /get-found
+      tone: review
     - label: Clean site you own
       title: Website & AI-Ready Refresh
       body: A clean, mobile-friendly website (up to 5 pages) that you own outright, domain included. No WordPress, and no lock-in.
-      callout: "New Year Special: build fee waived for up to 5 early clients on a 12-month Care & Keep-Ahead plan."
+      callout: "New Year Special: Build fee waived for up to 5 early clients on a 12-month Care & Keep-Ahead plan. Available until the 5 spots are filled."
+      notes:
+        - "Ownership note: Your website and domain are yours either way. The 12 months applies only to the Care & Keep-Ahead plan."
       price: A$1,490
       linkLabel: See what’s included →
       href: /get-found
@@ -113,14 +120,7 @@ help:
       linkLabel: See what’s included →
       href: /get-found
       tone: care
-    - label: Plain-English review
-      title: Full Beam Review
-      body: A full page-by-page review of your website, Google Business Profile and 3 local competitors across Google and AI search, with a prioritised action plan you can tackle yourself or hand to us. Standalone review (not credited towards a rebuild).
-      price: A$249
-      linkLabel: See what’s included →
-      href: /get-found
-      tone: review
-    - label: Add-on · with Care & Keep-Ahead
+    - label: Add-on, with Care & Keep-Ahead
       title: After-hours Enquiry Assistant
       body: Answers after-hours enquiries using only the facts you approve, and passes anything else to you.
       price: A$249 setup
@@ -138,7 +138,10 @@ howItWorks:
     - title: 2. We prepare your Searchlight Report.
       detail: A real person in regional NSW checks it, and we email it within 2 business days. It explains what was checked, in plain English. There’s no sales call.
     - title: 3. You decide what happens next.
-      detail: Keep the report and act on it yourself, or ask us for a hand with any of the options below.
+      detail: Keep the report and act on it yourself, or ask us for a hand with any of the options below. Stopping at the report is fine.
+notReady:
+  kicker: Not ready yet?
+  heading: Start here instead.
 newsletter:
   eyebrow: The Round-up
   heading: Join The Round-up

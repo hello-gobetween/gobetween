@@ -74,9 +74,6 @@ content:
           - name: ctaButton
             label: Hero Searchlight button
             type: string
-          - name: helpButton
-            label: Hero help button
-            type: string
           - name: sampleReportButton
             label: Hero sample report button
             type: string
@@ -141,6 +138,10 @@ content:
               - name: callout
                 label: Callout
                 type: text
+              - name: notes
+                label: Extra notes
+                type: text
+                list: true
               - name: price
                 label: Price
                 type: string
@@ -211,6 +212,18 @@ content:
             type: string
           - name: intro
             label: Form introduction
+            type: text
+          - name: plusTitle
+            label: Practical gap title
+            type: string
+          - name: plusDetail
+            label: Practical gap detail
+            type: text
+          - name: formHeading
+            label: Request form heading
+            type: string
+          - name: formIntro
+            label: Request form introduction
             type: text
           - name: button
             label: Button
@@ -289,6 +302,16 @@ content:
             type: string
           - name: town
             label: Town
+            type: string
+      - name: notReady
+        label: Not ready yet
+        type: object
+        fields:
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: heading
+            label: Heading
             type: string
       - name: newsletter
         label: The Round-up
@@ -803,9 +826,29 @@ content:
       - name: business
         label: Fictional business
         type: string
+      - name: shortName
+        label: Short business name
+        type: string
       - name: intro
         label: Introduction
         type: text
+      - name: previewKicker
+        label: Preview card label
+        type: string
+      - name: previewTitle
+        label: Preview card title
+        type: string
+      - name: previewRows
+        label: Preview card rows
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Row label
+            type: string
+          - name: value
+            label: Row finding
+            type: text
       - name: summaryHeading
         label: At-a-glance heading
         type: string
@@ -844,20 +887,15 @@ content:
         label: Plain-English explanation
         type: text
         list: true
-      - name: stepsHeading
-        label: First steps heading
+      - name: gapHeading
+        label: Practical gap heading
         type: string
-      - name: steps
-        label: Recommended first steps
-        type: object
-        list: true
-        fields:
-          - name: title
-            label: Step
-            type: string
-          - name: detail
-            label: Detail
-            type: text
+      - name: gapTitle
+        label: Practical gap title
+        type: string
+      - name: gapDetail
+        label: Practical gap detail
+        type: text
       - name: ctaHeading
         label: Closing heading
         type: string

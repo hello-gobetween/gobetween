@@ -517,10 +517,38 @@ p {
   font-size: 1.15rem;
 }
 
+.searchlight-plus {
+  margin: 0 0 1rem;
+}
+
+.searchlight-plus h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.searchlight-plus p,
 .searchlight-closing,
 .help-footer,
-.help-callout {
+.help-callout,
+.help-note {
   color: var(--gb-soft);
+}
+
+.help-callout,
+.help-note {
+  margin-top: 0.75rem;
+}
+
+.not-ready-head {
+  margin-bottom: 1.1rem;
+}
+
+.not-ready-head h2 {
+  margin-top: 0;
+}
+
+.gap-card h3 {
+  margin-top: 0;
 }
 
 .help-grid {
@@ -1168,12 +1196,19 @@ textarea:focus {
   border-radius: 12px;
 }
 
-.searchlight-preview-badge {
-  margin: 0 0 0.7rem;
+.searchlight-preview-kicker {
+  margin: 0 0 0.35rem;
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gb-cookie);
+}
+
+.searchlight-preview-badge {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--gb-cream);
 }
 
 .searchlight-preview-rows {
@@ -1411,6 +1446,15 @@ textarea:focus {
 
 .news-row .btn {
   margin: 0;
+}
+
+.offer-tile-card .news-row {
+  grid-template-columns: 1fr;
+}
+
+.offer-tile-card .news-row .btn {
+  width: 100%;
+  min-width: 0;
 }
 
 .price-list,
@@ -1731,6 +1775,15 @@ textarea:focus {
     min-width: 12rem;
     width: auto;
     padding-inline: 1.5rem;
+  }
+
+  .offer-tile-card .news-row {
+    grid-template-columns: 1fr;
+  }
+
+  .offer-tile-card .news-row .btn {
+    width: 100%;
+    min-width: 0;
   }
 
   .price-grid,
