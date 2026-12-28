@@ -74,11 +74,127 @@ content:
           - name: ctaButton
             label: Hero Searchlight button
             type: string
+          - name: helpButton
+            label: Hero help button
+            type: string
           - name: sampleReportButton
             label: Hero sample report button
             type: string
           - name: trustStrip
             label: Hero trust strip
+            type: string
+      - name: familiar
+        label: Does this sound familiar
+        type: object
+        fields:
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: paragraphs
+            label: Paragraphs
+            type: text
+            list: true
+      - name: statsKicker
+        label: Verified figures kicker
+        type: string
+      - name: validators
+        label: Validators band
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: ticks
+            label: Ticks
+            type: text
+            list: true
+      - name: help
+        label: Phase 1 offers
+        type: object
+        fields:
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Introduction
+            type: text
+          - name: offers
+            label: Offers
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: body
+                label: Body
+                type: text
+              - name: callout
+                label: Callout
+                type: text
+              - name: price
+                label: Price
+                type: string
+              - name: linkLabel
+                label: Link label
+                type: string
+              - name: href
+                label: Link
+                type: string
+              - name: tone
+                label: Thumbnail tone
+                type: string
+          - name: footerPrompt
+            label: Footer prompt
+            type: string
+          - name: footerLink
+            label: Footer link
+            type: string
+      - name: howItWorks
+        label: How it works
+        type: object
+        fields:
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: steps
+            label: Steps
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Step
+                type: string
+              - name: detail
+                label: Detail
+                type: text
+      - name: closing
+        label: Closing band
+        type: object
+        fields:
+          - name: heading
+            label: Heading
+            type: string
+          - name: body
+            label: Body
+            type: text
+          - name: button
+            label: Button
+            type: string
+          - name: facts
+            label: Facts line
             type: string
       - name: body
         label: Homepage letter
@@ -105,6 +221,32 @@ content:
           - name: sampleReportButton
             label: Sample report button
             type: string
+          - name: privacy
+            label: Privacy note
+            type: text
+          - name: thanksHeading
+            label: Thank-you heading
+            type: string
+          - name: thanksBody
+            label: Thank-you message
+            type: text
+          - name: thanksButton
+            label: Thank-you button
+            type: string
+          - name: closing
+            label: Closing note
+            type: text
+          - name: questions
+            label: Searchlight questions
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Question
+                type: string
+              - name: detail
+                label: Detail
+                type: text
       - name: stats
         label: Verified figures
         type: object
@@ -233,6 +375,15 @@ content:
       - name: lead
         label: Lead line
         type: string
+      - name: heroPrimaryButton
+        label: Hero primary button
+        type: string
+      - name: heroSecondaryButton
+        label: Hero secondary button
+        type: string
+      - name: heroFacts
+        label: Hero facts line
+        type: string
       - name: offerLine
         label: Offer line
         type: string
@@ -252,6 +403,12 @@ content:
       - name: cartoonHeight
         label: Cartoon height
         type: number
+      - name: stepsEyebrow
+        label: How it works eyebrow
+        type: string
+      - name: stepsHeading
+        label: How it works heading
+        type: string
       - name: steps
         label: How the work happens
         type: object
@@ -367,6 +524,18 @@ content:
           - name: detail
             label: Answer
             type: text
+      - name: closingHeading
+        label: Closing heading
+        type: string
+      - name: closingBody
+        label: Closing body
+        type: text
+      - name: closingButton
+        label: Closing button
+        type: string
+      - name: closingFacts
+        label: Closing facts line
+        type: string
 
   - name: guide
     label: The AI Guide

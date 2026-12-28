@@ -1,5 +1,4 @@
 ---
-import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
 import OfferThumb from '../components/OfferThumb.astro';
@@ -11,20 +10,29 @@ import { offerThumbs } from '../lib/offerThumbs';
 
 const page = await getPage('home');
 const { title, description, hero, searchlight, newsletter, aiGuide } = page.data;
-const { Content } = await render(page);
 
 const showHeroCartoon = page.data.show_hero_cartoon !== false;
 const showSearchlightForm = page.data.show_searchlight_form !== false;
 const showStatsSection = page.data.show_stats_section !== false;
-const showTestimonials = page.data.show_testimonials === true;
 const showNewsletterSection = page.data.show_newsletter_section !== false;
 const showGuideSection = page.data.show_guide_section !== false;
 const stats = page.data.stats ?? [];
-const testimonials = page.data.testimonials ?? [];
+const familiar = page.data.familiar;
+const validators = page.data.validators;
+const help = page.data.help;
+const howItWorks = page.data.howItWorks;
+const closing = page.data.closing;
 
 if (!hero) {
   throw new Error('Home page content is missing the hero section.');
 }
+
+const helpThumbs = {
+  refresh: offerThumbs.refresh,
+  care: offerThumbs.care,
+  review: offerThumbs.review,
+  assistant: offerThumbs.assistant,
+};
 ---
 
 <BaseLayout title={title} description={description} path="/">
@@ -44,51 +52,40 @@ if (!hero) {
         />
       )
     }
+    {hero.subhead && <p class="hero-lede">{hero.subhead}</p>}
     <div class="hero-actions">
       <div class="btn-row hero-cta-row">
         <a class="btn" href="#searchlight">{hero.ctaButton ?? 'Get your free Searchlight Report'}</a>
-        <a class="btn btn-outline" href="/sample-report">{hero.sampleReportButton ?? 'See a sample report'}</a>
+        <a class="btn btn-outline" href="#help">{hero.helpButton ?? 'See how we can help'}</a>
       </div>
-      <p class="trust-strip">{hero.trustStrip ?? 'Free · No sales call · Reviewed in Uralla · Emailed within 2 business days'}</p>
+      <p class="hero-sample-link">
+        <a href="/sample-report">{hero.sampleReportButton ?? 'See a sample report'}</a>
+      </p>
+      <p class="trust-strip">{hero.trustStrip ?? 'Free · Emailed within 2 business days · No sales call'}</p>
     </div>
   </section>
 
-  <article class="letter-sheet">
-    <div class="letter-card">
-      <div class="letter-body">
-        <Content />
-      </div>
-    </div>
-  </article>
-
   {
-    showSearchlightForm && searchlight && (
-      <section class="wide offer-card form-block" id="searchlight">
-        <div class="offer-head">
-          <OfferThumb {...offerThumbs.searchlight} />
-          <p class="eyebrow">{searchlight.eyebrow}</p>
+    familiar && (
+      <section class="wide offer-card familiar-block section-block" id="familiar">
+        <div class="familiar-copy">
+          <p class="eyebrow">{familiar.kicker}</p>
+          <h2>{familiar.heading}</h2>
         </div>
-        <SearchlightPreview />
-        <SearchlightForm
-          heading={searchlight.heading}
-          intro={searchlight.intro}
-          button={searchlight.button}
-          note={searchlight.note}
-        />
-        <p class="sample-report-link">
-          <a class="btn btn-outline" href="/sample-report">{searchlight.sampleReportButton ?? 'See a sample report'}</a>
-        </p>
+        <div class="familiar-body">
+          {(familiar.paragraphs ?? []).map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </section>
     )
   }
 
   {
     showStatsSection && stats.length > 0 && (
-      <section class="wide offer-card section-block" id="figures">
-        <p class="eyebrow">Verified figures</p>
-        <div class="stats">
+      <section class="wide section-block" id="figures">
+        <p class="eyebrow">{page.data.statsKicker ?? 'Verified figures'}</p>
+        <div class="stats stats-cards">
           {stats.map((stat) => (
-            <div class="stat">
+            <article class="stat offer-card">
               <p class:list={['figure', { 'figure-compare': Boolean(stat.figureLead && stat.figureJoin && stat.figureTail) }]}>
                 {stat.figureLead && stat.figureJoin && stat.figureTail ? (
                   <>
@@ -104,7 +101,7 @@ if (!hero) {
                   <a href={stat.sourceHref} rel="noopener noreferrer">{stat.sourceLabel}</a>
                 </span>
               </p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
@@ -112,53 +109,149 @@ if (!hero) {
   }
 
   {
-    showTestimonials && testimonials.length > 0 && (
-      <section class="wide offer-card section-block" id="testimonials">
-        <p class="eyebrow">From business owners</p>
-        <div class="testimonial-list">
-          {testimonials.map((item) => (
-            <blockquote class="testimonial">
-              <p>{item.quote}</p>
-              <footer>
-                {item.author}
-                {item.business ? ` · ${item.business}` : ''}
-                {item.town ? ` · ${item.town}` : ''}
-              </footer>
-            </blockquote>
-          ))}
+    validators && (
+      <section class="validators-band" id="validators">
+        <div class="wide">
+          <h2>{validators.heading}</h2>
+          <ul>
+            {(validators.ticks ?? []).map((tick) => (
+              <li>{tick}</li>
+            ))}
+          </ul>
         </div>
       </section>
     )
   }
 
   {
-    showNewsletterSection && newsletter && (
-      <section class="wide offer-card offer-tile-card" id="round-up">
-        <OfferThumb {...offerThumbs.roundup} />
-        <div class="offer-tile-copy">
-          <p class="eyebrow">{newsletter.eyebrow}</p>
-          <h3>{newsletter.heading}</h3>
-          <p class="intro">{newsletter.intro}</p>
-          <div class="news-signup">
-            <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+    showSearchlightForm && searchlight && (
+      <section class="wide offer-card form-block searchlight-layout" id="searchlight">
+        <div class="searchlight-copy">
+          <p class="eyebrow">{searchlight.eyebrow}</p>
+          <h2>{searchlight.heading}</h2>
+          <p class="intro">{searchlight.intro}</p>
+          <div class="searchlight-questions">
+            {(searchlight.questions ?? []).map((item) => (
+              <article>
+                <h3>{item.title}</h3>
+                <p>{item.detail}</p>
+              </article>
+            ))}
           </div>
-          {newsletter.note && <p class="note">{newsletter.note}</p>}
+          {searchlight.closing && <p class="searchlight-closing">{searchlight.closing}</p>}
+        </div>
+        <div class="searchlight-form-col">
+          <SearchlightPreview />
+          <SearchlightForm
+            heading={searchlight.heading}
+            intro=""
+            button={searchlight.button}
+            note={searchlight.note}
+            hideHeading
+            privacy={searchlight.privacy}
+            thanksHeading={searchlight.thanksHeading}
+            thanksBody={searchlight.thanksBody}
+            thanksButton={searchlight.thanksButton}
+          />
+          <p class="hero-sample-link">
+            <a href="/sample-report">{searchlight.sampleReportButton ?? 'See a sample report'}</a>
+          </p>
         </div>
       </section>
     )
   }
 
   {
-    showGuideSection && aiGuide && (
-      <section class="wide offer-card offer-tile-card" id="ai-guide">
-        <OfferThumb {...offerThumbs.guide} />
-        <div class="offer-tile-copy">
-          <p class="eyebrow free-mark">{aiGuide.eyebrow}</p>
-          <h3>{aiGuide.heading}</h3>
-          <p class="intro">{aiGuide.intro}</p>
-          <p class="guide-link">
-            <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
+    help && (
+      <section class="wide section-block" id="help">
+        <p class="eyebrow">{help.kicker}</p>
+        <h2>{help.heading}</h2>
+        <p class="intro">{help.lede}</p>
+        <div class="help-grid">
+          {(help.offers ?? []).map((offer) => (
+            <article class="offer-card help-card">
+              {offer.tone && offer.tone in helpThumbs && <OfferThumb {...helpThumbs[offer.tone as keyof typeof helpThumbs]} />}
+              <p class="eyebrow">{offer.label}</p>
+              <h3>{offer.title}</h3>
+              <p>{offer.body}</p>
+              {offer.callout && <p class="help-callout">{offer.callout}</p>}
+              {offer.price && <p class="price">{offer.price}</p>}
+              <p>
+                <a href={offer.href}>{offer.linkLabel}</a>
+              </p>
+            </article>
+          ))}
+        </div>
+        <p class="help-footer">
+          {help.footerPrompt} <a href="#searchlight">{help.footerLink}</a>
+        </p>
+      </section>
+    )
+  }
+
+  {
+    howItWorks && (
+      <section class="how-band" id="how-it-works">
+        <div class="wide">
+          <p class="eyebrow">{howItWorks.kicker}</p>
+          <h2>{howItWorks.heading}</h2>
+          <div class="how-grid">
+            {(howItWorks.steps ?? []).map((step) => (
+              <article>
+                <h3>{step.title}</h3>
+                <p>{step.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    (showNewsletterSection || showGuideSection) && (
+      <section class="wide help-grid section-block" id="guides">
+        {showNewsletterSection && newsletter && (
+          <article class="offer-card offer-tile-card" id="round-up">
+            <OfferThumb {...offerThumbs.roundup} />
+            <div class="offer-tile-copy">
+              <p class="eyebrow">{newsletter.eyebrow}</p>
+              <h3>{newsletter.heading}</h3>
+              <p class="intro">{newsletter.intro}</p>
+              <div class="news-signup">
+                <NewsletterForm id="home-newsletter" button={newsletter.button} compact />
+              </div>
+              {newsletter.note && <p class="note">{newsletter.note}</p>}
+            </div>
+          </article>
+        )}
+        {showGuideSection && aiGuide && (
+          <article class="offer-card offer-tile-card" id="ai-guide">
+            <OfferThumb {...offerThumbs.guide} />
+            <div class="offer-tile-copy">
+              <p class="eyebrow free-mark">{aiGuide.eyebrow}</p>
+              <h3>{aiGuide.heading}</h3>
+              <p class="intro">{aiGuide.intro}</p>
+              <p class="guide-link">
+                <a class="btn" href="/guide">{aiGuide.linkLabel}</a>
+              </p>
+            </div>
+          </article>
+        )}
+      </section>
+    )
+  }
+
+  {
+    closing && (
+      <section class="closing-band" id="start">
+        <div class="wide">
+          <h2>{closing.heading}</h2>
+          <p>{closing.body}</p>
+          <p>
+            <a class="btn" href="#searchlight">{closing.button}</a>
           </p>
+          <p class="trust-strip">{closing.facts}</p>
         </div>
       </section>
     )

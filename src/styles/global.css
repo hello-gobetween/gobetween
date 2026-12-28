@@ -418,6 +418,171 @@ p {
   opacity: 0.86;
 }
 
+.hero-lede {
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  line-height: 1.55;
+  color: var(--gb-muted);
+}
+
+.hero-sample-link {
+  margin: 0.75rem 0 0;
+}
+
+.hero-sample-link a {
+  color: var(--gb-cookie);
+  font-weight: 600;
+}
+
+.familiar-block {
+  display: grid;
+  gap: 1rem 1.6rem;
+}
+
+.familiar-copy h2,
+.help-card h3,
+.searchlight-copy h2 {
+  margin-top: 0;
+}
+
+.familiar-body p:last-child,
+.searchlight-questions p,
+.how-grid p,
+.help-card p {
+  margin-bottom: 0;
+}
+
+.stats-cards {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.stats-cards .stat {
+  display: block;
+  padding: 1.2rem 1.15rem 1.1rem;
+  border-bottom: 0;
+}
+
+.validators-band,
+.closing-band {
+  margin-top: 1.4rem;
+  padding: 2.1rem 0;
+  background: #140a1c;
+  color: var(--gb-cream);
+}
+
+.validators-band h2,
+.closing-band h2,
+.how-band h2 {
+  margin-top: 0;
+}
+
+.validators-band ul {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.validators-band li {
+  padding-left: 1.6rem;
+  position: relative;
+  color: var(--gb-cream);
+}
+
+.validators-band li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--gb-cookie);
+  font-weight: 700;
+}
+
+.searchlight-layout {
+  display: grid;
+  gap: 1.3rem;
+}
+
+.searchlight-questions {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.searchlight-questions h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
+}
+
+.searchlight-closing,
+.help-footer,
+.help-callout {
+  color: var(--gb-soft);
+}
+
+.help-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.help-card .offer-thumb {
+  margin-bottom: 0.7rem;
+}
+
+.help-card .price {
+  margin: 0.7rem 0;
+}
+
+.price-copy {
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--gb-cream);
+}
+
+.how-band {
+  margin-top: 1.4rem;
+  padding: 2.1rem 0;
+  background: var(--gb-cream);
+  color: var(--gb-ink);
+}
+
+.how-band .eyebrow,
+.how-band h2,
+.how-band h3 {
+  color: var(--gb-ink);
+}
+
+.how-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+
+.how-grid p {
+  color: var(--gb-ink-muted);
+}
+
+.closing-band {
+  text-align: center;
+}
+
+.closing-band .btn {
+  width: auto;
+  padding-inline: 1.3rem;
+}
+
+.page-hero .btn-row {
+  margin-top: 1.2rem;
+}
+
+.page-hero .trust-strip {
+  text-align: left;
+}
+
 .letter-sheet {
   padding: 1.05rem 0 0.4rem;
 }
@@ -1535,6 +1700,11 @@ textarea:focus {
     padding: 1.25rem 0;
   }
 
+  .stats-cards .stat {
+    display: block;
+    padding: 1.25rem 1.2rem 1.15rem;
+  }
+
   .card,
   .form-card {
     padding: 2.2rem 2.4rem 1.8rem;
@@ -1589,6 +1759,27 @@ textarea:focus {
     grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
     align-items: center;
     gap: 1.6rem;
+  }
+
+  .familiar-block,
+  .searchlight-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: start;
+  }
+
+  .stats-cards,
+  .help-grid,
+  .how-grid,
+  .validators-band ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .how-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .price-grid {
