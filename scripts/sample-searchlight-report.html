@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sample Searchlight Report · Stringybark Physio</title>
+    <style>
+      @font-face {
+        font-family: "Fraunces";
+        src: url("../node_modules/@fontsource/fraunces/files/fraunces-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Fraunces";
+        src: url("../node_modules/@fontsource/fraunces/files/fraunces-latin-400-italic.woff2") format("woff2");
+        font-weight: 400;
+        font-style: italic;
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2") format("woff2");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("../node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-700-normal.woff2") format("woff2");
+        font-weight: 700;
+      }
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        color: #1B0D24;
+        font-family: "Instrument Sans", sans-serif;
+        font-size: 9.4px;
+        line-height: 1.35;
+        background: #fff;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 0 0 10mm;
+        page-break-after: always;
+        overflow: hidden;
+        position: relative;
+      }
+      .page:last-child { page-break-after: auto; }
+      header {
+        background: #1B0D24;
+        color: #FAF6ED;
+        padding: 11mm 12mm 8mm;
+      }
+      .brand {
+        margin: 0;
+        color: #EBD0A1;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3 { font-family: "Fraunces", serif; font-weight: 400; margin: 0; }
+      h1 { margin-top: 2mm; font-size: 22px; line-height: 1.05; }
+      .tagline {
+        margin: 1.5mm 0 0;
+        color: #EBD0A1;
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 12px;
+      }
+      .business { margin: 2.5mm 0 0; font-size: 13px; color: #FAF6ED; }
+      .meta { margin: 1.5mm 0 0; color: #CFC2D6; font-size: 9px; }
+      .rule { height: 2px; background: #BC8A46; }
+      main { padding: 6mm 12mm 0; }
+      h2 {
+        margin: 0 0 2mm;
+        font-size: 13.5px;
+        color: #1B0D24;
+      }
+      section { margin: 0 0 4.2mm; break-inside: avoid; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td {
+        border-top: 0.4px solid rgba(188, 138, 70, 0.45);
+        padding: 1.5mm 1.4mm;
+        text-align: left;
+        vertical-align: top;
+      }
+      th { color: #6A4A1E; font-weight: 700; }
+      .card {
+        background: #FAF6ED;
+        border: 0.6px solid rgba(188, 138, 70, 0.35);
+        border-radius: 6px;
+        padding: 2.4mm 3mm;
+      }
+      ul, ol { margin: 1.2mm 0 0; padding-left: 4.2mm; }
+      li + li { margin-top: 0.8mm; }
+      p { margin: 0 0 1.6mm; }
+      .q { margin: 0 0 2mm; }
+      .q strong { font-weight: 700; }
+      .note { color: #4E3B5A; font-size: 8.6px; }
+      .prices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.6mm 3mm;
+      }
+      .price { font-weight: 700; }
+      footer {
+        position: absolute;
+        left: 12mm;
+        right: 12mm;
+        bottom: 5mm;
+        color: #6A5874;
+        font-size: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <article class="page">
+      <header>
+        <p class="brand">Go Between · Sample Searchlight Report</p>
+        <h1>Sample Searchlight Report</h1>
+        <p class="tagline">The latest know-how without the hoo-haa.</p>
+        <p class="business">Stringybark Physio — Cedarbend, NSW</p>
+        <p class="meta">Checked: 12 January 2027 (AEDT) · Public information only · Checked by a real person in regional NSW</p>
+        <p class="meta">Illustrative example only — fictional business and town</p>
+      </header>
+      <div class="rule"></div>
+      <main>
+        <section>
+          <h2>1. At a glance</h2>
+          <table>
+            <thead>
+              <tr><th>Question</th><th>What we checked</th><th>Finding</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01 — Am I AI ready?</td><td>4 local questions tested across Google AI Overviews and AI assistants</td><td>Named in 1 of 4 local searches. Shows up when searched by name, missed for sports injury, back pain, and Saturday appointments.</td></tr>
+              <tr><td>02 — Is my website the best that it can be?</td><td>Homepage &amp; key pages on mobile, load speed, contact clarity, structured data</td><td>Clean, secure site with an easy-to-find phone number, but treatments are bundled into one general paragraph with no clinic structured data or nearby towns listed.</td></tr>
+              <tr><td>03 — What are my competitors doing?</td><td>3 new-customer searches for physiotherapy in Cedarbend</td><td>Cedarbend Allied Health and Redgum Physiotherapy appear consistently — both list specific treatments, Saturday hours, and nearby towns in plain text.</td></tr>
+              <tr><td>04 — Is my Google listing doing its job?</td><td>Google Business Profile hours, phone, categories, services, and service areas</td><td>Phone and weekday hours match the website, but only one category ("Physiotherapist") is set, the Services list is blank, and surrounding towns aren't listed.</td></tr>
+              <tr><td>05 — Am I doing what I need to stay current in 2027?</td><td>What is worth doing next vs. what you can safely leave alone</td><td>You don't need a full website rebuild or paid ads right now — writing down your core services, hours, and nearby towns plainly is the highest-value step.</td></tr>
+              <tr><td>Plus — One practical gap to fix</td><td>Single highest-impact fix from what we checked</td><td>List your core treatments, Saturday/after-hours options, and nearby towns clearly on both your homepage and Google Business Profile.</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card">
+          <h2>2. What's already working</h2>
+          <ul>
+            <li>The phone number is easy to find, and it matches on the website and Google Business Profile.</li>
+            <li>When people search for Stringybark Physio by name, the clinic shows up cleanly, with a strong local reputation and reviews.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>3. Sample questions we tested</h2>
+          <p class="q"><strong>01.</strong> “Who's a good physio in Cedarbend for a lower back or sports injury?”<br />What came back: Cedarbend Allied Health and Redgum Physiotherapy were named, with treatments and Saturday hours. Stringybark Physio was not included.<br />Why Stringybark Physio was missed: treatments are bundled into one general paragraph.</p>
+          <p class="q"><strong>02.</strong> “Physiotherapist open Saturday morning near Cedarbend NSW”<br />What came back: clinics that list Saturday morning hours and nearby towns were named. Stringybark Physio was not mentioned.<br />Why Stringybark Physio was missed: Saturday availability and surrounding towns are not listed.</p>
+          <p class="q"><strong>03.</strong> “Stringybark Physio Cedarbend phone number and hours”<br />What came back: Stringybark Physio appeared with the matching phone number and weekday hours.<br />What helped it appear: the name, phone number, and weekday hours match on the website and Google Business Profile.</p>
+          <p class="note">AI answers change often, so this is a snapshot from 12 January 2027.</p>
+        </section>
+      </main>
+      <footer>Go Between · Sample report for a made-up business and town · Page 1 of 2</footer>
+    </article>
+
+    <article class="page">
+      <header>
+        <p class="brand">Go Between · Sample Searchlight Report</p>
+        <p class="business">Stringybark Physio — Cedarbend, NSW</p>
+      </header>
+      <div class="rule"></div>
+      <main>
+        <section>
+          <h2>4. Local competitor snapshot</h2>
+          <p class="note">Fictional Cedarbend clinics, for illustration only. A factual comparison of what is written down.</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Clinic</th>
+                <th>Google Business Profile services</th>
+                <th>Plain-text treatments on site</th>
+                <th>Nearby towns listed</th>
+                <th>Appeared in sampled AI answers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Stringybark Physio</td><td>Services list blank</td><td>Bundled in one general paragraph</td><td>Not listed</td><td>Named in 1 of 4 searches, when searched by name</td></tr>
+              <tr><td>Cedarbend Allied Health</td><td>Core services listed</td><td>Specific treatments in plain text</td><td>Surrounding towns listed</td><td>Appeared consistently</td></tr>
+              <tr><td>Redgum Physiotherapy</td><td>Core services listed</td><td>Specific treatments in plain text</td><td>Surrounding towns listed</td><td>Appeared consistently</td></tr>
+              <tr><td>Tablelands Active Clinic</td><td>Some services listed</td><td>Main treatments listed</td><td>Nearby towns listed</td><td>Appeared in some sampled answers</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>5. What's going on</h2>
+          <p>Stringybark Physio already has a clean, secure website, a matching phone number, and a Google listing with the right weekday hours. People who already know the clinic can find it. That is a solid base.</p>
+          <p>The quieter gap is that a new patient, Google, or an AI assistant cannot quickly tell which treatments the clinic offers, whether Saturday or after-hours appointments are available, or which nearby towns it serves. When those facts are missing, other Cedarbend clinics that list them clearly are easier to mention.</p>
+          <p>This is a clarity issue, not a reflection on the quality of the work. Regulars may already know the clinic well. A first-time patient, or an assistant answering for them, needs the same facts written down.</p>
+        </section>
+        <section class="card">
+          <h2>6. Your one practical gap</h2>
+          <p>About a 25-minute job the clinic can do itself.</p>
+          <ol>
+            <li>Add 5–6 core treatments to the homepage in plain English, such as back pain, sports injury, and post-op rehab.</li>
+            <li>Fill in the Google Business Profile Services list, and name the surrounding towns the clinic serves.</li>
+            <li>State Saturday and after-hours options clearly, or say plainly that appointments are weekday only.</li>
+          </ol>
+          <p>A full website rebuild and paid ads can safely wait. The useful next step is writing these facts down where people and assistants can read them.</p>
+        </section>
+        <section>
+          <h2>7. If you'd like a hand later</h2>
+          <div class="prices">
+            <p><span class="price">Full Beam Review: A$249.</span> Page-by-page review and a prioritised action plan.</p>
+            <p><span class="price">Website &amp; AI-Ready Refresh: A$1,490.</span> Up to 5 pages, owned outright, domain included.</p>
+            <p><span class="price">Care &amp; Keep-Ahead: A$99 a month.</span> Hosting included, small monthly edits, and a plain-English report every 90 days.</p>
+            <p><span class="price">After-hours Enquiry Assistant: A$249 setup.</span> Answers only from facts you approve.</p>
+          </div>
+          <p>New Year Special: for up to 5 early clients, the A$1,490 build fee is waived on a 12-month Care &amp; Keep-Ahead plan at A$99 a month.</p>
+          <p><strong>Request your own free Searchlight Report</strong> at gobetween.au/searchlight. Free · Emailed within 2 business days · No sales call.</p>
+        </section>
+      </main>
+      <footer>Go Between · Regional NSW · Plain-English web and AI advice · Page 2 of 2</footer>
+    </article>
+  </body>
+</html>

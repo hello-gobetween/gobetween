@@ -42,9 +42,9 @@ Add these in the Cloudflare Pages project under **Settings → Environment varia
 
 ## Site map
 
-- `/` — Home, with the letter, free Searchlight Report form, The Round-up, and The AI Guide
+- `/` — Home, with the free Searchlight Report, sample report preview, The Round-up, and The AI Guide
 - `/searchlight` — Searchlight Report registration page
-- `/sample-report` — Illustrative sample Searchlight Report for a fictional regional business
+- `/sample-report` — Illustrative sample Searchlight Report for a fictional Cedarbend clinic, with a downloadable PDF
 - `/just-show-up` and `/snapshot` — Redirect to `/searchlight`
 - `/get-found` — Get Found in 2027: website refresh, pricing, and questions worth asking any provider
 - `/how-we-work` — Redirect to `/get-found`

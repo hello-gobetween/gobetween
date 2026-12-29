@@ -14,3 +14,7 @@
 /guides/*
   Cache-Control: public, max-age=3600
   Content-Type: application/pdf
+
+/sample-searchlight-report.pdf
+  Cache-Control: public, max-age=3600
+  Content-Type: application/pdf

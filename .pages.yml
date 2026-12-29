@@ -74,9 +74,6 @@ content:
           - name: ctaButton
             label: Hero Searchlight button
             type: string
-          - name: helpButton
-            label: Hero help button
-            type: string
           - name: sampleReportButton
             label: Hero sample report button
             type: string
@@ -141,6 +138,10 @@ content:
               - name: callout
                 label: Callout
                 type: text
+              - name: notes
+                label: Extra notes
+                type: text
+                list: true
               - name: price
                 label: Price
                 type: string
@@ -211,6 +212,18 @@ content:
             type: string
           - name: intro
             label: Form introduction
+            type: text
+          - name: plusTitle
+            label: Practical gap title
+            type: string
+          - name: plusDetail
+            label: Practical gap detail
+            type: text
+          - name: formHeading
+            label: Request form heading
+            type: string
+          - name: formIntro
+            label: Request form introduction
             type: text
           - name: button
             label: Button
@@ -289,6 +302,16 @@ content:
             type: string
           - name: town
             label: Town
+            type: string
+      - name: notReady
+        label: Not ready yet
+        type: object
+        fields:
+          - name: kicker
+            label: Kicker
+            type: string
+          - name: heading
+            label: Heading
             type: string
       - name: newsletter
         label: The Round-up
@@ -381,6 +404,9 @@ content:
       - name: heroSecondaryButton
         label: Hero secondary button
         type: string
+      - name: heroTrust
+        label: Hero trust line
+        type: string
       - name: heroFacts
         label: Hero facts line
         type: string
@@ -443,6 +469,12 @@ content:
           - name: detail
             label: What you get
             type: text
+          - name: linkLabel
+            label: Optional link label
+            type: string
+          - name: href
+            label: Optional link
+            type: string
       - name: specialHeading
         label: New Year Special heading
         type: string
@@ -698,7 +730,14 @@ content:
         type: number
       - name: body
         label: Page copy
-        type: rich-text
+        type: text
+      - name: issueHeading
+        label: Example issues heading
+        type: string
+      - name: issueTopics
+        label: Example issue topics
+        type: text
+        list: true
       - name: newsletterHeading
         label: Sign-up heading
         type: string
@@ -708,12 +747,27 @@ content:
       - name: newsletterButton
         label: Sign-up button
         type: string
-      - name: searchlightPrompt
-        label: Searchlight sentence
+      - name: startHeading
+        label: Start here heading
+        type: string
+      - name: searchlightHeading
+        label: Searchlight heading
+        type: string
+      - name: searchlightBody
+        label: Searchlight introduction
         type: text
-      - name: guidePrompt
-        label: AI Guide sentence
+      - name: searchlightButton
+        label: Searchlight button
+        type: string
+      - name: guideHeading
+        label: AI Guide heading
+        type: string
+      - name: guideBody
+        label: AI Guide introduction
         type: text
+      - name: guideLinkLabel
+        label: AI Guide link
+        type: string
 
   - name: searchlight
     label: Searchlight Report
@@ -740,6 +794,9 @@ content:
       - name: intro
         label: Introduction
         type: text
+      - name: trustStrip
+        label: Trust line
+        type: string
       - name: cartoon
         label: Cartoon image
         type: image
@@ -761,6 +818,9 @@ content:
       - name: formButton
         label: Form button
         type: string
+      - name: formNote
+        label: Note under the button
+        type: string
       - name: getHeading
         label: What you get heading
         type: string
@@ -771,9 +831,6 @@ content:
       - name: getNote
         label: Closing note
         type: text
-      - name: sampleReportButton
-        label: Sample report button
-        type: string
 
   - name: sample-report
     label: Sample Searchlight Report
@@ -797,15 +854,47 @@ content:
       - name: heading
         label: Heading
         type: string
+      - name: tagline
+        label: Tagline
+        type: string
       - name: banner
         label: Illustrative banner
         type: string
       - name: business
         label: Fictional business
         type: string
+      - name: shortName
+        label: Short business name
+        type: string
+      - name: checkedLine
+        label: Checked line
+        type: string
+      - name: pdfHref
+        label: PDF link
+        type: string
+      - name: pdfButton
+        label: PDF button
+        type: string
       - name: intro
         label: Introduction
         type: text
+      - name: previewKicker
+        label: Preview card label
+        type: string
+      - name: previewTitle
+        label: Preview card title
+        type: string
+      - name: previewRows
+        label: Preview card rows
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Row label
+            type: string
+          - name: value
+            label: Row finding
+            type: text
       - name: summaryHeading
         label: At-a-glance heading
         type: string
@@ -815,14 +904,27 @@ content:
         list: true
         fields:
           - name: checked
-            label: What we checked
+            label: Question
             type: string
+          - name: detail
+            label: What we checked
+            type: text
           - name: finding
             label: Finding
             type: text
+      - name: workingHeading
+        label: What's already working heading
+        type: string
+      - name: working
+        label: What's already working
+        type: text
+        list: true
       - name: promptsHeading
         label: Sample questions heading
         type: string
+      - name: promptsNote
+        label: Sample questions footnote
+        type: text
       - name: prompts
         label: Sample questions
         type: object
@@ -834,8 +936,37 @@ content:
           - name: result
             label: What came back
             type: text
+          - name: whyLabel
+            label: Why or what helped label
+            type: string
           - name: why
             label: Why the business was missed
+            type: text
+      - name: competitorsHeading
+        label: Competitor snapshot heading
+        type: string
+      - name: competitorNote
+        label: Competitor snapshot note
+        type: text
+      - name: competitors
+        label: Competitor snapshot
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Clinic
+            type: string
+          - name: gbpServices
+            label: Google Business Profile services
+            type: text
+          - name: treatments
+            label: Plain-text treatments
+            type: text
+          - name: nearbyTowns
+            label: Nearby towns listed
+            type: text
+          - name: aiAnswers
+            label: Sampled AI answers
             type: text
       - name: explanationHeading
         label: Explanation heading
@@ -844,20 +975,45 @@ content:
         label: Plain-English explanation
         type: text
         list: true
-      - name: stepsHeading
-        label: First steps heading
+      - name: gapHeading
+        label: Practical gap heading
         type: string
-      - name: steps
-        label: Recommended first steps
+      - name: gapTitle
+        label: Practical gap title
+        type: string
+      - name: gapDetail
+        label: Practical gap detail
+        type: text
+      - name: gapSteps
+        label: Practical gap steps
+        type: text
+        list: true
+      - name: gapLeaveAlone
+        label: What can wait
+        type: text
+      - name: helpHeading
+        label: Help later heading
+        type: string
+      - name: helpIntro
+        label: Help later introduction
+        type: text
+      - name: helpOffers
+        label: Help later offers
         type: object
         list: true
         fields:
-          - name: title
-            label: Step
+          - name: offer
+            label: Offer
+            type: string
+          - name: price
+            label: Price
             type: string
           - name: detail
             label: Detail
             type: text
+      - name: specialNote
+        label: New Year Special note
+        type: text
       - name: ctaHeading
         label: Closing heading
         type: string
@@ -1032,6 +1188,9 @@ content:
                 type: text
               - name: privacy
                 label: Privacy note
+                type: text
+              - name: privacyOffer
+                label: Privacy note for the New Year Special
                 type: text
               - name: thanksHeading
                 label: Thank-you heading

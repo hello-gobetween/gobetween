@@ -1,21 +1,23 @@
 ---
 title: Searchlight Report
-description: Register for your free Searchlight Report from Go Between. A simple form for regional Australian businesses that want a plain-English look at how customers find them now.
+description: Get a free Searchlight Report from Go Between. We check how locals, Google and AI assistants find your business today, and email you answers to five practical questions, plus one practical gap to fix.
 eyebrow: Free, no obligation
-heading: Searchlight Report
-intro: Register in a minute with your business name, town, and best email. Go Between will prepare your Searchlight Report, showing how locals, Google, and AI assistants find your business today, plus one practical fix you can make right away. Delivered by email within 2 business days.
+heading: See how customers find you.
+intro: Get a free Searchlight Report. We check how locals, Google and AI assistants find your business today, and email you answers to five practical questions, plus one practical gap to fix. There’s no quiz to fill in. Just your business name, town and best email, about a minute.
+trustStrip: Checked by a real person in regional NSW · Emailed within 2 business days · No sales call
 cartoon: /images/06_Searchlight_Hero.jpg
 cartoonAlt: Illustration of a silver-haired business owner peering through a magnifying glass at a local street map, lit by a smiling vintage computer.
 cartoonWidth: 1152
 cartoonHeight: 864
-formHeading: Register for your free Searchlight Report
-formIntro: Just your business name, town, and best email. No sales call required. Delivered by email within 2 business days.
-formButton: Register for Searchlight Report
+formHeading: Request your free Searchlight Report
+formIntro: Just your business name, town and best email.
+formButton: Request your free Searchlight Report
+formNote: Free, no obligation · No sales call
 getHeading: What you get
 gets:
-  - What Google and AI assistants currently say when a local asks for your trade or service in your town
-  - How you compare with local rivals — in clear language, with zero jargon
-  - One or two practical things that would make the biggest difference, whether you ever work with us or not
-getNote: No sales call required. Regional NSW based. You stay in charge of your business. Delivered by email within 2 business days.
-sampleReportButton: See a sample report
+  - What Google and AI assistants currently say when a local asks for your service in your town
+  - How you compare with nearby businesses, in clear language with zero jargon
+  - One practical gap to fix, whether you ever work with us or not
+  - If you’re already doing well, we’ll tell you that too
+getNote: Based in regional NSW. Every report is checked by a real person before it reaches you.
 ---

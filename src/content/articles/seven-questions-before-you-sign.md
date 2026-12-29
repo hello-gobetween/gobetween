@@ -54,4 +54,4 @@ A useful site explains what you do in plain language, stays fast, and can be rev
 
 Print it, or keep it on your phone. Ask the same seven questions of every proposal. Write the answers down. If someone will not answer plainly, that is useful information.
 
-If you'd like an independent look at how your business shows up today, register for your free *Searchlight Report* from Go Between. No sales call required. Delivered by email within 2 business days.
+If you'd like an independent look at how your business shows up today, request your free *Searchlight Report* from Go Between. No sales call. Emailed within 2 business days.

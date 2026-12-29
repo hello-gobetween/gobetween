@@ -24,6 +24,7 @@ const pages = defineCollection({
     heroPrimaryButton: z.string().optional(),
     heroSecondaryButton: z.string().optional(),
     heroFacts: z.string().optional(),
+    heroTrust: z.string().optional(),
     stepsEyebrow: z.string().optional(),
     closingHeading: z.string().optional(),
     closingBody: z.string().optional(),
@@ -54,6 +55,7 @@ const pages = defineCollection({
             title: z.string(),
             body: z.string(),
             callout: z.string().optional(),
+            notes: z.array(z.string()).optional(),
             price: z.string().optional(),
             linkLabel: z.string(),
             href: z.string(),
@@ -74,6 +76,12 @@ const pages = defineCollection({
             detail: z.string(),
           }),
         ),
+      })
+      .optional(),
+    notReady: z
+      .object({
+        kicker: z.string(),
+        heading: z.string(),
       })
       .optional(),
     closing: z
@@ -138,6 +146,12 @@ const pages = defineCollection({
     cartoonNote: z.string().optional(),
     insideHeading: z.string().optional(),
     inside: z.array(z.string()).optional(),
+    issueHeading: z.string().optional(),
+    issueTopics: z.array(z.string()).optional(),
+    startHeading: z.string().optional(),
+    guideHeading: z.string().optional(),
+    guideBody: z.string().optional(),
+    guideLinkLabel: z.string().optional(),
     insideNote: z.string().optional(),
     pictureHeading: z.string().optional(),
     pictureIntro: z.string().optional(),
@@ -154,6 +168,8 @@ const pages = defineCollection({
     formHeading: z.string().optional(),
     formIntro: z.string().optional(),
     formButton: z.string().optional(),
+    formNote: z.string().optional(),
+    trustStrip: z.string().optional(),
     getHeading: z.string().optional(),
     gets: z.array(z.string()).optional(),
     getNote: z.string().optional(),
@@ -176,6 +192,8 @@ const pages = defineCollection({
           offer: z.string(),
           price: z.string(),
           detail: z.string(),
+          linkLabel: z.string().optional(),
+          href: z.string().optional(),
         }),
       )
       .optional(),
@@ -186,28 +204,77 @@ const pages = defineCollection({
     sampleReportButton: z.string().optional(),
     banner: z.string().optional(),
     business: z.string().optional(),
+    shortName: z.string().optional(),
+    previewKicker: z.string().optional(),
+    previewTitle: z.string().optional(),
+    previewRows: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        }),
+      )
+      .optional(),
     summaryHeading: z.string().optional(),
     summary: z
       .array(
         z.object({
           checked: z.string(),
+          detail: z.string().optional(),
           finding: z.string(),
         }),
       )
       .optional(),
     promptsHeading: z.string().optional(),
+    promptsNote: z.string().optional(),
     prompts: z
       .array(
         z.object({
           question: z.string(),
           result: z.string(),
+          whyLabel: z.string().optional(),
           why: z.string(),
         }),
       )
       .optional(),
+    tagline: z.string().optional(),
+    checkedLine: z.string().optional(),
+    pdfHref: z.string().optional(),
+    workingHeading: z.string().optional(),
+    working: z.array(z.string()).optional(),
+    competitorsHeading: z.string().optional(),
+    competitorNote: z.string().optional(),
+    competitors: z
+      .array(
+        z.object({
+          name: z.string(),
+          gbpServices: z.string(),
+          treatments: z.string(),
+          nearbyTowns: z.string(),
+          aiAnswers: z.string(),
+        }),
+      )
+      .optional(),
+    gapSteps: z.array(z.string()).optional(),
+    gapLeaveAlone: z.string().optional(),
+    helpHeading: z.string().optional(),
+    helpIntro: z.string().optional(),
+    helpOffers: z
+      .array(
+        z.object({
+          offer: z.string(),
+          price: z.string(),
+          detail: z.string(),
+        }),
+      )
+      .optional(),
+    specialNote: z.string().optional(),
     explanationHeading: z.string().optional(),
     explanation: z.array(z.string()).optional(),
     stepsHeading: z.string().optional(),
+    gapHeading: z.string().optional(),
+    gapTitle: z.string().optional(),
+    gapDetail: z.string().optional(),
     ctaHeading: z.string().optional(),
     ctaBody: z.string().optional(),
     ctaButton: z.string().optional(),
@@ -265,6 +332,10 @@ const pages = defineCollection({
         eyebrow: z.string(),
         heading: z.string(),
         intro: z.string(),
+        plusTitle: z.string().optional(),
+        plusDetail: z.string().optional(),
+        formHeading: z.string().optional(),
+        formIntro: z.string().optional(),
         button: z.string(),
         note: z.string(),
         sampleReportButton: z.string().optional(),

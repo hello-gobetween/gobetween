@@ -1,5 +1,4 @@
 ---
-import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bookplate from '../components/Bookplate.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
@@ -7,7 +6,6 @@ import { getPage } from '../lib/pages';
 
 const page = await getPage('round-up');
 const copy = page.data;
-const { Content } = await render(page);
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/round-up">
@@ -32,9 +30,24 @@ const { Content } = await render(page);
     }
   </section>
 
-  <section class="wide offer-card prose section-block">
-    <Content />
-  </section>
+  {
+    copy.body && (
+      <section class="wide offer-card prose section-block">
+        <p>{copy.body}</p>
+      </section>
+    )
+  }
+
+  {
+    copy.issueHeading && (
+      <section class="wide offer-card section-block roundup-issues">
+        <h2>{copy.issueHeading}</h2>
+        <ul>
+          {(copy.issueTopics ?? []).map((topic) => <li>{topic}</li>)}
+        </ul>
+      </section>
+    )
+  }
 
   <section class="wide offer-card section-block" id="join">
     <NewsletterForm
@@ -44,14 +57,25 @@ const { Content } = await render(page);
     />
   </section>
 
-  <section class="wide offer-card section-block">
-    <p>
-      {copy.searchlightPrompt}
-      <a href="/"> Searchlight Report</a>.
-    </p>
-    <p>
-      {copy.guidePrompt}
-      <a href="/guide"> Read The AI Guide</a>.
-    </p>
+  <section class="wide section-block" id="start-instead">
+    {copy.startHeading && <h2>{copy.startHeading}</h2>}
+    <div class="help-grid">
+      <article class="offer-card">
+        <p class="eyebrow">Free Searchlight Report</p>
+        <h3>{copy.searchlightHeading ?? 'Free Searchlight Report'}</h3>
+        <p>{copy.searchlightBody}</p>
+        <p>
+          <a class="btn" href="/searchlight">{copy.searchlightButton ?? 'Get your free Searchlight Report'}</a>
+        </p>
+      </article>
+      <article class="offer-card">
+        <p class="eyebrow free-mark">FREE</p>
+        <h3>{copy.guideHeading ?? 'The AI Guide: You’ve Seen Big Shifts Before'}</h3>
+        <p>{copy.guideBody}</p>
+        <p>
+          <a class="btn" href="/guide">{copy.guideLinkLabel ?? 'Read the free AI Guide'}</a>
+        </p>
+      </article>
+    </div>
   </section>
 </BaseLayout>

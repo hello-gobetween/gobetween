@@ -29,11 +29,11 @@ const faqSchema = {
     <p class="lede">{copy.lead}</p>
     <div class="btn-row">
       <a class="btn" href="/searchlight">{copy.heroPrimaryButton ?? 'Get your free Searchlight Report'}</a>
-      <a class="btn btn-outline" href="#pricing">{copy.heroSecondaryButton ?? 'See pricing'}</a>
     </div>
     <p class="hero-sample-link">
-      <a href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
+      <a href="#pricing">{copy.heroSecondaryButton ?? 'See pricing'}</a>
     </p>
+    {copy.heroTrust && <p class="trust-strip">{copy.heroTrust}</p>}
     {copy.heroFacts && <p class="trust-strip">{copy.heroFacts}</p>}
     {
       copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
@@ -51,7 +51,7 @@ const faqSchema = {
   <section class="compare offer-card section-block" id="how-it-works">
     <p class="eyebrow">{copy.stepsEyebrow}</p>
     <h2>{copy.stepsHeading}</h2>
-    <div class="step-grid">
+    <div class="step-grid step-grid-four">
       {
         (copy.steps ?? []).map((step, index) => (
           <article class="step-card">
@@ -76,6 +76,11 @@ const faqSchema = {
             <h3>{row.offer}</h3>
             <p class="price">{row.price}</p>
             <p>{row.detail}</p>
+            {row.href && row.linkLabel && (
+              <p class="price-card-link">
+                <a href={row.href}>{row.linkLabel}</a>
+              </p>
+            )}
           </article>
         ))
       }

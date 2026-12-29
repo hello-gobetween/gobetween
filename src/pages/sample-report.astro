@@ -7,18 +7,30 @@ const copy = page.data;
 ---
 
 <BaseLayout title={copy.title} description={copy.description} path="/sample-report">
-  <section class="compare page-hero">
-    <p class="specimen-banner">{copy.banner}</p>
+  <section class="compare page-hero sample-report-hero">
+    <div class="sample-report-toolbar">
+      <p class="specimen-banner">{copy.banner}</p>
+      {
+        copy.pdfHref && (
+          <a class="btn" href={copy.pdfHref} download>
+            {copy.pdfButton ?? 'Download sample report (PDF)'}
+          </a>
+        )
+      }
+    </div>
     <p class="eyebrow">{copy.eyebrow}</p>
     <h1>{copy.heading}</h1>
+    {copy.tagline && <p class="sample-report-tagline">{copy.tagline}</p>}
     <p class="specimen-business">{copy.business}</p>
+    {copy.checkedLine && <p class="sample-report-checked">{copy.checkedLine}</p>}
     {copy.intro && <p class="lede">{Array.isArray(copy.intro) ? copy.intro.join(' ') : copy.intro}</p>}
   </section>
 
   <section class="compare offer-card section-block">
     <h2>{copy.summaryHeading}</h2>
-    <div class="glance-table" role="table" aria-label="At-a-glance summary">
+    <div class="glance-table glance-table-report" role="table" aria-label="At-a-glance summary">
       <div class="glance-head" role="row">
+        <p role="columnheader">Question</p>
         <p role="columnheader">What we checked</p>
         <p role="columnheader">Finding</p>
       </div>
@@ -26,11 +38,19 @@ const copy = page.data;
         (copy.summary ?? []).map((row) => (
           <div class="glance-row" role="row">
             <p class="glance-label" role="cell">{row.checked}</p>
+            <p role="cell">{row.detail}</p>
             <p role="cell">{row.finding}</p>
           </div>
         ))
       }
     </div>
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.workingHeading}</h2>
+    <ul class="sample-working">
+      {(copy.working ?? []).map((item) => <li>{item}</li>)}
+    </ul>
   </section>
 
   <section class="compare offer-card section-block">
@@ -42,10 +62,43 @@ const copy = page.data;
             <p class="question-index">{String(index + 1).padStart(2, '0')}</p>
             <h3>{item.question}</h3>
             <p><strong>What came back:</strong> {item.result}</p>
-            <p><strong>Why New England Plumbing was missed:</strong> {item.why}</p>
+            <p><strong>{item.whyLabel ?? 'Why this business was missed'}:</strong> {item.why}</p>
           </article>
         ))
       }
+    </div>
+    {copy.promptsNote && <p class="note sample-footnote">{copy.promptsNote}</p>}
+  </section>
+
+  <section class="compare offer-card section-block">
+    <h2>{copy.competitorsHeading}</h2>
+    {copy.competitorNote && <p class="intro">{copy.competitorNote}</p>}
+    <p class="competitor-scroll-hint">Swipe sideways to see the full comparison.</p>
+    <div class="competitor-table-wrap">
+      <table class="competitor-table">
+        <thead>
+          <tr>
+            <th>Clinic</th>
+            <th>Google Business Profile services</th>
+            <th>Plain-text treatments on site</th>
+            <th>Nearby towns listed</th>
+            <th>Appeared in sampled AI answers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            (copy.competitors ?? []).map((row) => (
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td>{row.gbpServices}</td>
+                <td>{row.treatments}</td>
+                <td>{row.nearbyTowns}</td>
+                <td>{row.aiAnswers}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -55,21 +108,32 @@ const copy = page.data;
   </section>
 
   <section class="compare offer-card section-block">
-    <h2>{copy.stepsHeading}</h2>
-    <div class="step-grid">
+    <h2>{copy.gapHeading}</h2>
+    <article class="gap-card">
+      {copy.gapTitle && <h3>{copy.gapTitle}</h3>}
+      {copy.gapDetail && <p>{copy.gapDetail}</p>}
+      <ol class="gap-steps">
+        {(copy.gapSteps ?? []).map((step) => <li>{step}</li>)}
+      </ol>
+      {copy.gapLeaveAlone && <p>{copy.gapLeaveAlone}</p>}
+    </article>
+  </section>
+
+  <section class="compare offer-card section-block specimen-cta">
+    <h2>{copy.helpHeading}</h2>
+    {copy.helpIntro && <p>{copy.helpIntro}</p>}
+    <div class="sample-help-grid">
       {
-        (copy.steps ?? []).map((step, index) => (
-          <article class="step-card">
-            <div class="n">{String(index + 1).padStart(2, '0')}</div>
-            <h3>{step.title}</h3>
-            <p>{step.detail}</p>
+        (copy.helpOffers ?? []).map((offer) => (
+          <article>
+            <h3>{offer.offer}</h3>
+            <p class="price">{offer.price}</p>
+            <p>{offer.detail}</p>
           </article>
         ))
       }
     </div>
-  </section>
-
-  <section class="compare offer-card section-block specimen-cta">
+    {copy.specialNote && <p class="help-callout">{copy.specialNote}</p>}
     <h2>{copy.ctaHeading}</h2>
     <p>{copy.ctaBody}</p>
     <p>

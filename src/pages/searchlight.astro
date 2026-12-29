@@ -15,6 +15,7 @@ const copy = page.data;
       <p class="eyebrow">{copy.eyebrow}</p>
       <h1>{copy.heading}</h1>
       <p class="lede">{copy.intro}</p>
+      {copy.trustStrip && <p class="trust-strip">{copy.trustStrip}</p>}
     </div>
     {
       copy.cartoon && copy.cartoonAlt && copy.cartoonWidth && copy.cartoonHeight && (
@@ -31,17 +32,15 @@ const copy = page.data;
     }
   </section>
 
-  <section class="wide offer-card section-block">
+  <section class="wide offer-card section-block searchlight-page-layout">
     <SearchlightPreview />
     <SearchlightForm
-      heading={copy.formHeading ?? 'Register for your free Searchlight Report'}
+      heading={copy.formHeading ?? 'Request your free Searchlight Report'}
       intro={copy.formIntro ?? ''}
-      button={copy.formButton ?? 'Register for Searchlight Report'}
+      button={copy.formButton ?? 'Request your free Searchlight Report'}
+      note={copy.formNote}
     />
-    <p class="sample-report-link">
-      <a class="btn btn-outline" href="/sample-report">{copy.sampleReportButton ?? 'See a sample report'}</a>
-    </p>
-    <div class="callout" style="margin-top: 1.4rem;">
+    <div class="callout">
       <h2>{copy.getHeading}</h2>
       <ul>
         {(copy.gets ?? []).map((item) => <li>{item}</li>)}

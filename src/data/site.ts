@@ -28,6 +28,7 @@ type SiteFile = {
       email: string;
       newsletter: string;
       privacy: string;
+      privacyOffer?: string;
       privacyLink: string;
       thanksHeading: string;
       thanksBody: string;
